@@ -1,0 +1,103 @@
+<div class="sg-card">
+  <!-- Top Overview Header -->
+  <div class="sg-card-head">
+    <div style="flex:1; min-width:220px;">
+      <div class="sg-badges">
+        <span class="sg-rank">#{{ rank }}</span>
+        {% if career.prediction_type == "Goal-Based" %}
+          <span class="sg-type-badge sg-type-goal"><i data-lucide="target"></i> Goal-Based Match</span>
+        {% else %}
+          <span class="sg-type-badge sg-type-cv"><i data-lucide="file-text"></i> CV &amp; Skills Based</span>
+        {% endif %}
+        <span class="domain-badge"><i data-lucide="layers"></i> {{ career.domain }}</span>
+      </div>
+      <h3 class="sg-title">{{ career.title }}</h3>
+      <p class="sg-summary">{{ career.summary|truncatewords:34 }}</p>
+    </div>
+
+    <div class="sg-kpis">
+      <div class="sg-kpi">
+        <div class="sg-kpi-val sg-green">{{ career.skill_coverage|default:career.match_score }}%</div>
+        <div class="sg-kpi-lbl">SKILLS MATCHED</div>
+      </div>
+      <div class="sg-kpi">
+        <div class="sg-kpi-val sg-red">{{ career.gap_pct|default:0 }}%</div>
+        <div class="sg-kpi-lbl">SKILL GAP</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Side-by-side Matched vs Missing Skills -->
+  <div class="sg-split-grid">
+    <div class="sg-box sg-box-green">
+      <div class="sg-box-head">
+        <span><i data-lucide="check-circle-2"></i> MATCHED COMPETENCIES ({{ career.matched_skills|length }})</span>
+        <span class="sg-pill sg-pill-green">Acquired</span>
+      </div>
+      <div class="skill-tags">
+        {% for skill in career.matched_skills %}
+          <span class="skill-tag skill-tag-have"><i data-lucide="check"></i> {{ skill }}</span>
+        {% empty %}
+          <span class="sg-empty">No direct ESCO skill overlap yet — build the target skills on the right.</span>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="sg-box sg-box-red">
+      <div class="sg-box-head">
+        <span><i data-lucide="alert-circle"></i> MISSING TARGET SKILLS ({{ career.missing_skills|length }})</span>
+        <span class="sg-pill sg-pill-red">Gap to Bridge</span>
+      </div>
+      <div class="skill-tags">
+        {% for skill in career.missing_skills %}
+          {% if enable_sim %}
+            <button type="button" class="skill-tag skill-tag-miss sim-skill-btn" data-skill="{{ skill }}" onclick="toggleSimSkill(this)">
+              <i data-lucide="plus"></i> {{ skill }}
+            </button>
+          {% else %}
+            <span class="skill-tag skill-tag-miss"><i data-lucide="plus"></i> {{ skill }}</span>
+          {% endif %}
+        {% empty %}
+          <span class="sg-empty">Great job — you cover the listed essential skills!</span>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Personalized 3-Tier Learning Roadmap -->
+  {% if career.tiered_roadmap %}
+    <div class="sg-roadmap-wrap">
+      <div class="sg-roadmap-head">
+        <div><i data-lucide="map"></i> <strong>Personalized 3-Tier Learning Roadmap</strong></div>
+        <span class="sg-est-pill">Est. ~12 Weeks</span>
+      </div>
+      <div class="sg-tiers">
+        {% for t in career.tiered_roadmap %}
+          <div class="sg-tier-item">
+            <div class="sg-tier-num">{{ t.tier }}</div>
+            <div class="sg-tier-body">
+              <div class="sg-tier-top">
+                <strong>{{ t.level }}</strong>
+                <span class="sg-tier-badge">{{ t.badge }}</span>
+              </div>
+              <div class="sg-tier-sub">{{ t.subtitle }}</div>
+              <div class="sg-tier-focus">{{ t.focus }}</div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+
+  <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+    {% if career.slug %}
+      <a class="btn btn-outline btn-sm no-print" href="{% url 'career_detail_slug' career.slug %}">
+        <i data-lucide="compass"></i> View Full Role &amp; Skills
+      </a>
+    {% elif career.is_esco %}
+      <a class="btn btn-outline btn-sm no-print" href="{% url 'career_detail' %}?pk={{ career.career_id }}">
+        <i data-lucide="compass"></i> View Full Role &amp; Skills
+      </a>
+    {% endif %}
+  </div>
+</div>

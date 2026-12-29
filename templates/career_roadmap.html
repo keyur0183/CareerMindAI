@@ -1,0 +1,534 @@
+{% extends "master.html" %}
+{% block title %}Career Roadmap (10th / 12th / UG) | CareerMind AI{% endblock %}
+{% block nav_roadmap %}nav-active{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="wrap">
+    <div>
+      <div class="page-header-eyebrow"><i data-lucide="map"></i> Academic &amp; Career Pathway</div>
+      <h1>10th, 12th &amp; UG Interest-Wise Career Roadmap</h1>
+      <p>Discover personalized academic streams, detailed step-by-step technical learning roadmaps, required tools, and curated free YouTube tutorials.</p>
+    </div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      {% if user.is_authenticated %}
+        <a class="btn btn-primary" href="{% url 'chatbot' %}">
+          <i data-lucide="brain-circuit"></i> Run AI Assessment
+        </a>
+      {% else %}
+        <a class="btn btn-primary" href="{% url 'signup' %}">
+          <i data-lucide="arrow-right"></i> Get Personalized AI Score
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<div class="wrap" style="padding-top:28px; padding-bottom:56px;">
+
+  <!-- Quick Career Shortcut Chips -->
+  <div class="rm-quick-chips-wrap">
+    <span class="rm-quick-label"><i data-lucide="zap"></i> Quick Roadmaps:</span>
+    <a href="?stage={{ pathway.stage }}&interest=data" class="rm-quick-chip {% if pathway.interest_key == 'data' and not pathway.custom_goal %}active{% endif %}">
+      <i data-lucide="bar-chart-3"></i> Data Science &amp; AI
+    </a>
+    <a href="?stage={{ pathway.stage }}&interest=technology" class="rm-quick-chip {% if pathway.interest_key == 'technology' and not pathway.custom_goal %}active{% endif %}">
+      <i data-lucide="cpu"></i> Web &amp; Software Dev
+    </a>
+    <a href="?stage={{ pathway.stage }}&interest=business" class="rm-quick-chip {% if pathway.interest_key == 'business' and not pathway.custom_goal %}active{% endif %}">
+      <i data-lucide="briefcase"></i> Business &amp; Finance
+    </a>
+    <a href="?stage={{ pathway.stage }}&interest=design" class="rm-quick-chip {% if pathway.interest_key == 'design' and not pathway.custom_goal %}active{% endif %}">
+      <i data-lucide="palette"></i> UI/UX &amp; Product Design
+    </a>
+    <a href="?stage={{ pathway.stage }}&q=Machine+Learning+Engineer" class="rm-quick-chip {% if pathway.custom_goal == 'Machine Learning Engineer' %}active{% endif %}">
+      <i data-lucide="brain"></i> Machine Learning Engineer
+    </a>
+    <a href="?stage={{ pathway.stage }}&q=Cyber+Security+Analyst" class="rm-quick-chip {% if pathway.custom_goal == 'Cyber Security Analyst' %}active{% endif %}">
+      <i data-lucide="shield-check"></i> Cyber Security
+    </a>
+  </div>
+
+  <!-- Stage & Interest Selector Card -->
+  <form method="get" class="rm-filter-card" id="roadmapFilterForm">
+    <div class="rm-filter-section">
+      <div class="rm-filter-label"><i data-lucide="graduation-cap"></i> 1. Select Your Current Stage</div>
+      <div class="rm-stage-pills">
+        {% for s in stages %}
+          <label class="rm-stage-pill {% if pathway.stage == s.key %}active{% endif %}">
+            <input type="radio" name="stage" value="{{ s.key }}" {% if pathway.stage == s.key %}checked{% endif %} onchange="this.form.submit()">
+            <span class="rm-stage-title">{{ s.label }}</span>
+            <span class="rm-stage-sub">{{ s.short }}</span>
+          </label>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="rm-filter-section">
+      <div class="rm-filter-label"><i data-lucide="compass"></i> 2. Pick Your Area of Interest</div>
+      <div class="rm-interest-grid">
+        {% for item in interests_list %}
+          <label class="rm-interest-pill {% if pathway.interest_key == item.key and not pathway.custom_goal %}active{% endif %}">
+            <input type="radio" name="interest" value="{{ item.key }}" {% if pathway.interest_key == item.key and not pathway.custom_goal %}checked{% endif %} onchange="this.form.submit()">
+            <i data-lucide="{{ item.icon }}"></i>
+            <span>{{ item.label }}</span>
+          </label>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="rm-search-row">
+      <div class="rm-search-input-wrap">
+        <i data-lucide="search"></i>
+        <input type="text" name="q" value="{{ pathway.custom_goal }}" placeholder="Or search any custom target role (e.g. Data Scientist, Full Stack Developer, DevOps Engineer, Cloud Architect)">
+      </div>
+      <button type="submit" class="btn btn-primary">
+        <i data-lucide="sparkles"></i> Build Custom Roadmap
+      </button>
+    </div>
+  </form>
+
+  <!-- Active Stage Summary Banner -->
+  <div class="rm-banner">
+    <div class="rm-banner-icon"><i data-lucide="{{ pathway.interest_icon }}"></i></div>
+    <div style="flex:1; min-width:220px;">
+      <div class="rm-banner-eyebrow">{{ pathway.stage_meta.label }} · {{ pathway.hero_title }}</div>
+      <h2>{{ pathway.stage_info.stream }}</h2>
+      <p style="margin:0 0 6px;"><strong>Alternative Pathway:</strong> {{ pathway.stage_info.alt_path }}</p>
+      {% if pathway.hero_desc %}
+        <p style="margin:0; font-size:.86rem; color:var(--text-3);"><i data-lucide="info" style="width:14px; height:14px; vertical-align:middle;"></i> {{ pathway.hero_desc }}</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- ==============================================================
+       PRIMARY SECTION: STEP-BY-STEP TECHNICAL CURRICULUM & YOUTUBE
+  ============================================================== -->
+  <div class="detail-section rm-curriculum-wrap">
+    <div class="rm-curriculum-header">
+      <div>
+        <div class="page-header-eyebrow"><i data-lucide="book-open"></i> Practical Learning Path</div>
+        <h2><i data-lucide="milestone"></i> Step-by-Step Learning Curriculum &amp; Free YouTube Tutorials</h2>
+        <p style="color:var(--text-3); font-size:.9rem; margin:0;">
+          Everything you need to learn step-by-step for <strong>{{ pathway.hero_title }}</strong>: prerequisites, core topics, required tools, milestone projects, and curated free YouTube courses.
+        </p>
+      </div>
+      <div class="rm-step-badge-counter">
+        <span>{{ pathway.curriculum|length }} Modules</span>
+      </div>
+    </div>
+
+    <div class="rm-curriculum-list">
+      {% for mod in pathway.curriculum %}
+        <div class="rm-module-card">
+          <!-- Module Head -->
+          <div class="rm-module-head">
+            <div class="rm-mod-num">Module {{ mod.step }}</div>
+            <div class="rm-mod-titles">
+              <h3>{{ mod.title }}</h3>
+              <div class="rm-mod-meta-row">
+                <span class="rm-meta-pill rm-pill-timeline"><i data-lucide="clock"></i> {{ mod.timeline }}</span>
+                <span class="rm-meta-pill rm-pill-level"><i data-lucide="layers"></i> {{ mod.level }}</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="rm-module-desc">{{ mod.description }}</p>
+
+          <!-- Module Body Grid -->
+          <div class="rm-mod-grid">
+            <!-- Topics Needed -->
+            <div class="rm-mod-col">
+              <div class="rm-col-title"><i data-lucide="check-circle-2"></i> What You Must Learn (Topics Needed):</div>
+              <ul class="rm-topics-list">
+                {% for top in mod.topics_needed %}
+                  <li>{{ top }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+
+            <!-- Tools & Project -->
+            <div class="rm-mod-col">
+              <div class="rm-col-title"><i data-lucide="wrench"></i> Required Tools &amp; Software:</div>
+              <div class="skill-tags" style="margin-bottom:14px;">
+                {% for tool in mod.tools_required %}
+                  <span class="skill-tag skill-tag-brand"><i data-lucide="terminal"></i> {{ tool }}</span>
+                {% endfor %}
+              </div>
+
+              <div class="rm-col-title"><i data-lucide="folder-git-2"></i> Hands-On Project Milestone:</div>
+              <div class="rm-project-box">
+                <i data-lucide="rocket"></i>
+                <div>
+                  <strong>Deliverable:</strong>
+                  <span>{{ mod.project_deliverable }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- YouTube Video Tutorials -->
+          {% if mod.youtube_tutorials %}
+            <div class="rm-yt-section">
+              <div class="rm-yt-heading">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="#ef4444" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+                <span>Curated Free YouTube Courses &amp; Tutorials:</span>
+              </div>
+              <div class="rm-yt-grid">
+                {% for yt in mod.youtube_tutorials %}
+                  <a href="{{ yt.url }}" target="_blank" rel="noopener noreferrer" class="rm-yt-card">
+                    <div class="rm-yt-play-icon">
+                      <i data-lucide="play"></i>
+                    </div>
+                    <div class="rm-yt-info">
+                      <div class="rm-yt-title">{{ yt.title }}</div>
+                      <div class="rm-yt-channel">{{ yt.channel }} · <span class="rm-yt-dur">{{ yt.duration }}</span></div>
+                    </div>
+                    <i data-lucide="external-link" class="rm-yt-ext"></i>
+                  </a>
+                {% endfor %}
+              </div>
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- 5-Step Academic to Career Progression -->
+  <div class="detail-section" style="margin-top:28px; margin-bottom:24px;">
+    <h2><i data-lucide="git-branch"></i> 5-Step Academic to Career Progression</h2>
+    <div class="rm-steps-grid">
+      {% for p in pathway.progression %}
+        <div class="rm-step-card">
+          <div class="rm-step-num">{{ p.step }}</div>
+          <h3>{{ p.title }}</h3>
+          <p>{{ p.detail }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Two-Column Deep Guidance -->
+  <div class="rm-two-col">
+
+    <!-- Left: Stage Milestones & Exams -->
+    <div class="detail-section">
+      <h2><i data-lucide="check-square"></i> Action Plan &amp; Entrance Exams</h2>
+      <div class="rm-milestones">
+        {% for title, desc in pathway.stage_info.milestones %}
+          <div class="rm-milestone-item">
+            <div class="rm-milestone-dot">{{ forloop.counter }}</div>
+            <div>
+              <strong>{{ title }}</strong>
+              <p>{{ desc }}</p>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <h3 class="rm-subhead"><i data-lucide="award"></i> Key Entrance Exams &amp; Certifications</h3>
+      <div class="skill-tags" style="margin-bottom:16px;">
+        {% for ex in pathway.stage_info.exams %}
+          <span class="skill-tag skill-tag-brand">{{ ex }}</span>
+        {% endfor %}
+      </div>
+
+      <h3 class="rm-subhead"><i data-lucide="layers"></i> Core Foundation Skills to Build</h3>
+      <div class="skill-tags">
+        {% for sk in pathway.core_skills %}
+          <span class="skill-tag skill-tag-have"><i data-lucide="check"></i> {{ sk }}</span>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Right: Dataset Insights (Survey UG Courses, Certs, Jobs) -->
+    <div class="detail-section">
+      <h2><i data-lucide="database"></i> Real Graduate Pathways (Dataset Insights)</h2>
+      {% if pathway.ug_courses %}
+        <h3 class="rm-subhead"><i data-lucide="book-open"></i> Popular UG Degrees</h3>
+        <div class="skill-tags" style="margin-bottom:16px;">
+          {% for c in pathway.ug_courses %}
+            <span class="skill-tag skill-tag-neutral">{{ c }}</span>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% if pathway.specializations %}
+        <h3 class="rm-subhead"><i data-lucide="bookmark"></i> Common Specializations</h3>
+        <div class="skill-tags" style="margin-bottom:16px;">
+          {% for sp in pathway.specializations %}
+            <span class="skill-tag skill-tag-neutral">{{ sp }}</span>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% if pathway.certifications %}
+        <h3 class="rm-subhead"><i data-lucide="file-badge"></i> Helpful Certifications</h3>
+        <div class="skill-tags" style="margin-bottom:16px;">
+          {% for cert in pathway.certifications %}
+            <span class="skill-tag skill-tag-brand">{{ cert }}</span>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% if pathway.survey_jobs %}
+        <h3 class="rm-subhead"><i data-lucide="briefcase"></i> Graduate Job Outcomes</h3>
+        <div class="skill-tags">
+          {% for job in pathway.survey_jobs %}
+            <span class="skill-tag skill-tag-have">{{ job }}</span>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Matching ESCO Occupations -->
+  {% if pathway.esco_roles %}
+    <div class="detail-section" style="margin-top:24px;">
+      <h2><i data-lucide="compass"></i> Matching ESCO Standardized Career Roles</h2>
+      <div class="rm-esco-grid">
+        {% for role in pathway.esco_roles %}
+          <div class="rm-esco-card">
+            <div class="rm-esco-head">
+              <span class="rm-isco-tag">ISCO {{ role.isco_group|default:"ESCO" }}</span>
+              <h3>{{ role.title }}</h3>
+            </div>
+            <p>{{ role.description|default:"Standardized occupation profile from ESCO v1.2.1." }}...</p>
+            {% if role.skills %}
+              <div class="skill-tags" style="margin-bottom:12px;">
+                {% for s in role.skills %}
+                  <span class="skill-tag skill-tag-neutral">{{ s }}</span>
+                {% endfor %}
+              </div>
+            {% endif %}
+            {% if user.is_authenticated %}
+              <a class="btn btn-outline btn-sm" href="{% url 'career_detail_slug' role.slug %}">
+                <i data-lucide="arrow-right"></i> View Skills &amp; Roadmap
+              </a>
+            {% else %}
+              <a class="btn btn-outline btn-sm" href="{% url 'explore_careers' %}?q={{ role.title|urlencode }}">
+                <i data-lucide="search"></i> Explore in Catalog
+              </a>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+
+</div>
+
+<style>
+/* Quick shortcuts */
+.rm-quick-chips-wrap {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;
+}
+.rm-quick-label {
+  display: flex; align-items: center; gap: 5px; font-size: .82rem; font-weight: 700; color: var(--text-2);
+}
+.rm-quick-label svg { width: 15px; height: 15px; color: var(--brand); }
+.rm-quick-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; font-size: .82rem; font-weight: 600;
+  border-radius: 999px; border: 1.5px solid var(--border); background: var(--bg-white); color: var(--text-2);
+  text-decoration: none; transition: all .15s;
+}
+.rm-quick-chip svg { width: 14px; height: 14px; }
+.rm-quick-chip:hover { border-color: var(--brand); color: var(--brand); transform: translateY(-1px); }
+.rm-quick-chip.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+.rm-quick-chip.active svg { color: #fff; }
+
+.rm-filter-card {
+  background: var(--bg-white); border: 1px solid var(--border); border-radius: var(--r-xl);
+  padding: 24px; box-shadow: var(--shadow-sm); margin-bottom: 24px;
+}
+.rm-filter-section { margin-bottom: 20px; }
+.rm-filter-label {
+  display: flex; align-items: center; gap: 8px; font-size: .85rem; font-weight: 700;
+  color: var(--text-2); margin-bottom: 10px; text-transform: uppercase; letter-spacing: .04em;
+}
+.rm-filter-label svg { width: 16px; height: 16px; color: var(--brand); }
+.rm-stage-pills { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.rm-stage-pill {
+  position: relative; display: flex; flex-direction: column; gap: 2px;
+  padding: 12px 16px; border: 1.5px solid var(--border); border-radius: var(--r-md);
+  background: var(--bg); cursor: pointer; transition: all .15s;
+}
+.rm-stage-pill input { position: absolute; opacity: 0; pointer-events: none; }
+.rm-stage-pill:hover { border-color: var(--brand); }
+.rm-stage-pill.active {
+  border-color: var(--brand); background: var(--brand-50); box-shadow: 0 0 0 3px rgba(59,91,219,.1);
+}
+.rm-stage-title { font-weight: 700; font-size: .95rem; color: var(--text); }
+.rm-stage-sub { font-size: .78rem; color: var(--text-3); }
+
+.rm-interest-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.rm-interest-pill {
+  position: relative; display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px; border: 1.5px solid var(--border); border-radius: var(--r-md);
+  background: var(--bg-white); cursor: pointer; font-size: .88rem; font-weight: 600; color: var(--text-2);
+  transition: all .15s;
+}
+.rm-interest-pill input { position: absolute; opacity: 0; pointer-events: none; }
+.rm-interest-pill svg { width: 17px; height: 17px; color: var(--brand); flex-shrink: 0; }
+.rm-interest-pill:hover { border-color: var(--brand); color: var(--brand); }
+.rm-interest-pill.active { border-color: var(--brand); background: var(--brand); color: #fff; }
+.rm-interest-pill.active svg { color: #fff; }
+
+.rm-search-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.rm-search-input-wrap {
+  flex: 1; min-width: 240px; position: relative; display: flex; align-items: center;
+}
+.rm-search-input-wrap svg { position: absolute; left: 13px; width: 17px; height: 17px; color: var(--text-muted); }
+.rm-search-input-wrap input {
+  width: 100%; padding: 10px 14px 10px 38px; border: 1.5px solid var(--border);
+  border-radius: var(--r-md); font-family: var(--font); font-size: .92rem; color: var(--text);
+}
+.rm-search-input-wrap input:focus { outline: none; border-color: var(--brand); }
+
+.rm-banner {
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  background: linear-gradient(135deg, var(--brand-50) 0%, #fff 100%);
+  border: 1.5px solid var(--border-brand); border-radius: var(--r-xl);
+  padding: 22px 24px; margin-bottom: 24px;
+}
+.rm-banner-icon {
+  width: 52px; height: 52px; border-radius: var(--r-lg); background: var(--brand); color: #fff;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.rm-banner-icon svg { width: 26px; height: 26px; }
+.rm-banner-eyebrow { font-size: .78rem; font-weight: 700; color: var(--brand); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+.rm-banner h2 { font-size: 1.25rem; margin: 0 0 4px; color: var(--text); }
+
+/* Curriculum & Modules */
+.rm-curriculum-wrap {
+  background: var(--bg-white); border: 1.5px solid var(--border); border-radius: var(--r-xl);
+  padding: 28px; box-shadow: var(--shadow-sm);
+}
+.rm-curriculum-header {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+  flex-wrap: wrap; border-bottom: 1.5px solid var(--border); padding-bottom: 18px; margin-bottom: 24px;
+}
+.rm-curriculum-header h2 { font-size: 1.3rem; margin: 4px 0 6px; color: var(--text); display: flex; align-items: center; gap: 8px; }
+.rm-curriculum-header h2 svg { color: var(--brand); }
+.rm-step-badge-counter span {
+  display: inline-block; font-size: .8rem; font-weight: 800; background: var(--brand-50); color: var(--brand);
+  padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border-brand);
+}
+
+.rm-curriculum-list { display: flex; flex-direction: column; gap: 20px; }
+.rm-module-card {
+  background: var(--bg); border: 1.5px solid var(--border); border-radius: var(--r-lg);
+  padding: 22px; transition: border-color .2s;
+}
+.rm-module-card:hover { border-color: var(--brand); }
+.rm-module-head { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 10px; }
+.rm-mod-num {
+  font-size: .76rem; font-weight: 800; text-transform: uppercase; background: var(--brand); color: #fff;
+  padding: 4px 10px; border-radius: 6px; letter-spacing: .04em; flex-shrink: 0;
+}
+.rm-mod-titles h3 { font-size: 1.1rem; margin: 0 0 6px; color: var(--text); }
+.rm-mod-meta-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.rm-meta-pill {
+  display: inline-flex; align-items: center; gap: 4px; font-size: .75rem; font-weight: 700;
+  padding: 2px 8px; border-radius: 999px;
+}
+.rm-meta-pill svg { width: 13px; height: 13px; }
+.rm-pill-timeline { background: #e0e7ff; color: #3730a3; }
+.rm-pill-level { background: #fef3c7; color: #92400e; }
+
+.rm-module-desc { font-size: .88rem; color: var(--text-2); margin: 0 0 16px; line-height: 1.5; }
+
+.rm-mod-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-bottom: 16px; }
+.rm-mod-col { background: var(--bg-white); border: 1px solid var(--border); border-radius: var(--r-md); padding: 14px; }
+.rm-col-title {
+  display: flex; align-items: center; gap: 6px; font-size: .82rem; font-weight: 700; color: var(--text-2);
+  margin-bottom: 10px; text-transform: uppercase; letter-spacing: .03em;
+}
+.rm-col-title svg { width: 15px; height: 15px; color: var(--brand); }
+.rm-topics-list { margin: 0; padding-left: 18px; font-size: .85rem; color: var(--text-2); line-height: 1.6; }
+.rm-topics-list li { margin-bottom: 4px; }
+
+.rm-project-box {
+  display: flex; align-items: flex-start; gap: 10px; background: var(--bg); border: 1px dashed var(--border-brand);
+  border-radius: var(--r-sm); padding: 10px 12px; font-size: .84rem; color: var(--text-2); line-height: 1.45;
+}
+.rm-project-box svg { width: 18px; height: 18px; color: var(--brand); flex-shrink: 0; margin-top: 2px; }
+.rm-project-box strong { display: block; color: var(--text); font-size: .82rem; margin-bottom: 2px; }
+
+/* YouTube Section in Module */
+.rm-yt-section {
+  background: var(--bg-white); border: 1.5px solid #fee2e2; border-radius: var(--r-md);
+  padding: 12px 16px;
+}
+.rm-yt-heading {
+  display: flex; align-items: center; gap: 8px; font-size: .82rem; font-weight: 800; color: #b91c1c;
+  text-transform: uppercase; letter-spacing: .03em; margin-bottom: 10px;
+}
+.rm-yt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; }
+.rm-yt-card {
+  display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: #fff;
+  border: 1px solid #fecaca; border-radius: var(--r-sm); text-decoration: none; transition: all .15s;
+}
+.rm-yt-card:hover {
+  border-color: #ef4444; background: #fef2f2; transform: translateY(-1px);
+}
+.rm-yt-play-icon {
+  width: 28px; height: 28px; border-radius: 50%; background: #ef4444; color: #fff;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.rm-yt-play-icon svg { width: 13px; height: 13px; fill: #fff; }
+.rm-yt-info { flex: 1; min-width: 0; }
+.rm-yt-title {
+  font-size: .82rem; font-weight: 700; color: var(--text); white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+}
+.rm-yt-channel { font-size: .74rem; color: var(--text-muted); }
+.rm-yt-dur { font-weight: 700; color: #b91c1c; }
+.rm-yt-ext { width: 14px; height: 14px; color: var(--text-muted); flex-shrink: 0; }
+
+/* Academic 5 steps */
+.rm-steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.rm-step-card {
+  background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-lg);
+  padding: 16px; position: relative;
+}
+.rm-step-num {
+  display: inline-block; font-size: .74rem; font-weight: 800; color: var(--brand);
+  background: var(--brand-50); padding: 3px 9px; border-radius: 999px; margin-bottom: 8px;
+}
+.rm-step-card h3 { font-size: .95rem; margin: 0 0 6px; color: var(--text); }
+.rm-step-card p { font-size: .84rem; color: var(--text-3); margin: 0; line-height: 1.45; }
+
+.rm-two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+.rm-milestones { display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
+.rm-milestone-item { display: flex; gap: 12px; align-items: flex-start; }
+.rm-milestone-dot {
+  width: 26px; height: 26px; border-radius: 50%; background: var(--brand); color: #fff;
+  font-size: .78rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.rm-milestone-item strong { display: block; font-size: .92rem; color: var(--text); margin-bottom: 2px; }
+.rm-milestone-item p { margin: 0; font-size: .84rem; color: var(--text-3); }
+.rm-subhead {
+  display: flex; align-items: center; gap: 7px; font-size: .86rem; font-weight: 700;
+  color: var(--text-2); margin: 12px 0 8px;
+}
+.rm-subhead svg { width: 15px; height: 15px; color: var(--brand); }
+.skill-tag-brand { background: var(--brand-50); color: var(--brand-dark); border: 1px solid var(--brand-light); }
+.skill-tag-neutral { background: var(--bg); color: var(--text-2); border: 1px solid var(--border); }
+
+.rm-esco-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.rm-esco-card {
+  background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-lg);
+  padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
+}
+.rm-esco-head h3 { font-size: 1rem; margin: 6px 0; color: var(--text); }
+.rm-esco-card p { font-size: .84rem; color: var(--text-3); margin: 0 0 12px; line-height: 1.45; }
+.rm-isco-tag {
+  font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+  background: var(--brand-50); color: var(--brand);
+}
+</style>
+{% endblock %}

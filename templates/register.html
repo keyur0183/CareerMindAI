@@ -1,0 +1,114 @@
+{% extends "master.html" %}
+{% block title %}Create Account | CareerMind AI{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+  <!-- Left Brand Panel -->
+  <div class="auth-side-left">
+    <div class="auth-left-inner">
+      <div class="auth-logo">
+        <a class="nav-logo" href="{% url 'home' %}">
+          <div class="logo-mark" style="background:rgba(255,255,255,.25);">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <path d="M11 2L13.5 7.5H19.5L14.75 11.25L16.75 17L11 13.5L5.25 17L7.25 11.25L2.5 7.5H8.5L11 2Z" fill="white" opacity="0.9"/>
+              <circle cx="11" cy="11" r="3" fill="white" opacity="0.5"/>
+            </svg>
+          </div>
+          <span class="logo-text" style="color:#fff;">CareerMind<strong style="color:rgba(255,255,255,.8);">AI</strong></span>
+        </a>
+      </div>
+      <h2>Start your AI career journey today</h2>
+      <p>Create your free account and get personalized career guidance powered by advanced AI analysis.</p>
+      <div class="auth-bullets">
+        <div class="auth-bullet">
+          <div class="auth-bullet-icon"><i data-lucide="rocket"></i></div>
+          <span>Free forever — no credit card required</span>
+        </div>
+        <div class="auth-bullet">
+          <div class="auth-bullet-icon"><i data-lucide="brain-circuit"></i></div>
+          <span>AI career matching across 2,400+ paths</span>
+        </div>
+        <div class="auth-bullet">
+          <div class="auth-bullet-icon"><i data-lucide="map"></i></div>
+          <span>Custom learning roadmaps tailored to you</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Form Panel -->
+  <div class="auth-side-right">
+    <div class="auth-form-box" style="max-width:460px;">
+      <div class="auth-form-header">
+        <h1>Create your free account</h1>
+        <p>Your profile and assessment history are stored securely.</p>
+      </div>
+
+      {% if form.non_field_errors %}
+        <div class="flash flash-error" style="margin-bottom:20px; position:static; max-width:100%;">
+          <i data-lucide="x-circle"></i>
+          <span>{{ form.non_field_errors }}</span>
+        </div>
+      {% endif %}
+
+      <form method="post" autocomplete="on">
+        {% csrf_token %}
+        {% for field in form %}
+          <div class="form-field">
+            <label class="form-label" for="{{ field.id_for_label }}">
+              {% if field.name == 'username' %}<i data-lucide="at-sign"></i>
+              {% elif field.name == 'email' %}<i data-lucide="mail"></i>
+              {% elif field.name == 'first_name' %}<i data-lucide="user"></i>
+              {% elif field.name == 'last_name' %}<i data-lucide="user"></i>
+              {% elif 'password' in field.name %}<i data-lucide="lock"></i>
+              {% endif %}
+              {{ field.label }}
+              {% if field.field.required %}<span class="req">*</span>{% endif %}
+            </label>
+            {{ field }}
+            {% if field.help_text %}
+              <span class="form-help">{{ field.help_text }}</span>
+            {% endif %}
+            {% if field.errors %}
+              <div class="form-error"><i data-lucide="alert-circle"></i> {{ field.errors|join:", " }}</div>
+            {% endif %}
+          </div>
+        {% endfor %}
+
+        <button class="btn btn-primary btn-full" type="submit" style="margin-top:8px;">
+          <i data-lucide="user-plus"></i> Create Account
+        </button>
+      </form>
+
+      <div class="form-sep">or</div>
+
+      <div class="auth-footer-link">
+        Already have an account?
+        <a href="{% url 'login' %}">Sign in here</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+/* Style all Django form inputs on this page */
+.auth-form-box input[type="text"],
+.auth-form-box input[type="email"],
+.auth-form-box input[type="password"] {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--bg-white);
+  color: var(--text);
+  font-size: .95rem;
+  font-family: var(--font);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.auth-form-box input:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(59,91,219,.12);
+}
+</style>
+{% endblock %}

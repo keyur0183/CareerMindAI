@@ -1,0 +1,215 @@
+{% extends "master.html" %}
+{% block title %}Saved Assessment | CareerMind AI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="wrap">
+    <div>
+      <div class="page-header-eyebrow"><i data-lucide="archive"></i> Saved Assessment · {{ assessment.created_at|date:"M j, Y · g:i a" }}</div>
+      <h1>Your Career Assessment</h1>
+      <p>CV-based &amp; Goal-based career predictions, skill gap breakdown, Matplotlib analytics, and 3-tier roadmap.</p>
+    </div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <a class="btn btn-primary no-print" href="{% url 'assessment_pdf' assessment.slug %}" data-no-loader>
+        <i data-lucide="download"></i> Download PDF Report
+      </a>
+      <button type="button" class="btn btn-outline no-print" onclick="window.print()">
+        <i data-lucide="printer"></i> Print
+      </button>
+      <a class="btn btn-outline no-print" href="{% url 'chatbot' %}">
+        <i data-lucide="refresh-cw"></i> New Assessment
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap assessment-page">
+
+  <a class="back-link" href="{% url 'profile' %}">
+    <i data-lucide="arrow-left"></i> Back to Profile
+  </a>
+
+  <!-- Summary Hero -->
+  <div class="assessment-hero">
+    <div class="assessment-score-ring">
+      <div class="assessment-score-num" id="simScoreNum">{{ assessment.readiness_score }}%</div>
+      <div class="assessment-score-label" id="simScoreLabel">Readiness Score</div>
+    </div>
+    <div class="assessment-hero-info">
+      <h1>Assessment Results</h1>
+      <p>{{ assessment.created_at|date:"M j, Y · g:i a" }}</p>
+      <div class="assessment-meta-row">
+        <span class="assessment-meta-chip">
+          <i data-lucide="graduation-cap"></i> {{ assessment.education }}{% if assessment.field_of_study %} · {{ assessment.field_of_study }}{% endif %}
+        </span>
+        <span class="assessment-meta-chip">
+          <i data-lucide="target"></i> {{ assessment.career_goal|default:"Goal not specified" }}
+        </span>
+        {% if readiness_delta is not None %}
+          <span class="assessment-meta-chip">
+            <i data-lucide="trending-up"></i>
+            {% if readiness_delta > 0 %}+{{ readiness_delta }}%{% elif readiness_delta < 0 %}{{ readiness_delta }}%{% else %}0%{% endif %} vs previous
+          </span>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive What-If Skill Simulator Bar -->
+  <div class="sim-bar no-print" id="simBar" style="display:none;">
+    <div class="sim-bar-info">
+      <i data-lucide="sliders"></i>
+      <span><strong>What-If Simulator:</strong> <span id="simCount">0</span> skill(s) selected — Simulated Readiness: <strong id="simPreviewPct">{{ assessment.readiness_score }}%</strong></span>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button type="button" class="btn btn-primary btn-sm" id="simSaveBtn" onclick="saveSimulatedSkills()">
+        <i data-lucide="plus-circle"></i> Add Selected to My Profile
+      </button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="resetSimulator()">Reset</button>
+    </div>
+  </div>
+
+  <!-- Extracted Skills -->
+  {% if assessment.extracted_skills %}
+    <div class="detail-section" style="margin-bottom:20px;">
+      <h2><i data-lucide="file-text"></i> Resume Skills Detected ({{ assessment.extracted_skills|length }})</h2>
+      <div class="skill-tags">
+        {% for skill in assessment.extracted_skills %}
+          <span class="skill-tag skill-tag-have"><i data-lucide="check"></i> {{ skill }}</span>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+
+  <!-- Matplotlib Skills-Wise Graph -->
+  {% if skills_chart %}
+    <div class="sg-chart-card">
+      <div class="sg-chart-head"><i data-lucide="bar-chart-3"></i> Skills-Wise Match &amp; Gap Visualization (Matplotlib)</div>
+      <img src="{{ skills_chart }}" alt="Skills-wise comparison chart" class="sg-chart-img">
+    </div>
+  {% endif %}
+
+  <!-- CV-Based Matches -->
+  <div class="detail-section" style="margin-bottom:24px;">
+    <h2><i data-lucide="file-text"></i> CV &amp; Skills Based Predictions ({{ assessment.recommendations|length }})</h2>
+    {% for career in assessment.recommendations %}
+      {% include "partials/career_match_card.html" with career=career rank=forloop.counter enable_sim=True %}
+    {% empty %}
+      <div class="empty-box">
+        <i data-lucide="database"></i>
+        <p>There were no CV-based career roles when this assessment was created.</p>
+      </div>
+    {% endfor %}
+  </div>
+
+  <!-- Goal-Based Matches -->
+  {% if assessment.goal_recommendations %}
+    <div class="detail-section">
+      <h2><i data-lucide="target"></i> Career Goal Based Predictions ({{ assessment.goal_recommendations|length }})</h2>
+      {% for career in assessment.goal_recommendations %}
+        {% include "partials/career_match_card.html" with career=career rank=forloop.counter enable_sim=True %}
+      {% endfor %}
+    </div>
+  {% endif %}
+
+</div>
+
+<style>
+.match-fill { width: 0; }
+.sim-skill-btn { cursor: pointer; font-family: var(--font); transition: all .15s; }
+.sim-skill-btn.sim-selected {
+  background: rgba(16,185,129,.15) !important;
+  color: #047857 !important;
+  border-color: #10b981 !important;
+}
+.sim-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  background: var(--bg-white); border: 1.5px solid var(--brand); border-radius: var(--r-lg);
+  padding: 14px 18px; margin-bottom: 20px; box-shadow: var(--shadow-sm);
+}
+.sim-bar-info { display: flex; align-items: center; gap: 10px; font-size: .9rem; color: var(--text); }
+.sim-bar-info svg { width: 18px; height: 18px; color: var(--brand); }
+@media print {
+  .navbar, .footer, .no-print, .back-link { display: none !important; }
+  .page-header { padding: 16px 0; border-bottom: 1px solid #ccc; }
+  body { background: #fff !important; }
+}
+</style>
+{% csrf_token %}
+<script>
+const baseScore = {{ assessment.readiness_score }};
+const selectedSimSkills = new Set();
+
+function updateSimUI() {
+  const bar = document.getElementById('simBar');
+  const countEl = document.getElementById('simCount');
+  const prevEl = document.getElementById('simPreviewPct');
+  const ringNum = document.getElementById('simScoreNum');
+  const ringLabel = document.getElementById('simScoreLabel');
+  const n = selectedSimSkills.size;
+  const simulated = Math.min(100, baseScore + n * 5);
+
+  if (n > 0) {
+    bar.style.display = 'flex';
+    countEl.textContent = n;
+    prevEl.textContent = simulated + '% (+' + (simulated - baseScore) + '%)';
+    ringNum.textContent = simulated + '%';
+    ringLabel.textContent = 'Simulated Score';
+  } else {
+    bar.style.display = 'none';
+    ringNum.textContent = baseScore + '%';
+    ringLabel.textContent = 'Readiness Score';
+  }
+}
+
+function toggleSimSkill(btn) {
+  const sk = btn.dataset.skill;
+  if (selectedSimSkills.has(sk)) {
+    selectedSimSkills.delete(sk);
+    btn.classList.remove('sim-selected');
+  } else {
+    selectedSimSkills.add(sk);
+    btn.classList.add('sim-selected');
+  }
+  updateSimUI();
+}
+
+function resetSimulator() {
+  selectedSimSkills.clear();
+  document.querySelectorAll('.sim-skill-btn.sim-selected').forEach(b => b.classList.remove('sim-selected'));
+  updateSimUI();
+}
+
+async function saveSimulatedSkills() {
+  if (!selectedSimSkills.size) return;
+  const btn = document.getElementById('simSaveBtn');
+  const csrf = document.querySelector('[name=csrfmiddlewaretoken]').value;
+  btn.disabled = true;
+  btn.textContent = 'Saving...';
+  try {
+    const res = await fetch('{% url "add_profile_skills_api" %}', {
+      method: 'POST',
+      headers: { 'X-CSRFToken': csrf, 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ skills: Array.from(selectedSimSkills).join(', ') }).toString(),
+    });
+    const data = await res.json();
+    btn.textContent = 'Saved (' + (data.added ? data.added.length : 0) + ' added)!';
+    setTimeout(() => { btn.disabled = false; btn.innerHTML = '<i data-lucide="plus-circle"></i> Add Selected to My Profile'; lucide.createIcons(); }, 2000);
+  } catch (_) {
+    btn.disabled = false;
+    btn.textContent = 'Try Again';
+  }
+}
+</script>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  lucide.createIcons();
+  setTimeout(() => {
+    document.querySelectorAll('.match-fill').forEach(el => {
+      el.style.transition = 'width 1s ease';
+    });
+  }, 100);
+</script>
+{% endblock %}

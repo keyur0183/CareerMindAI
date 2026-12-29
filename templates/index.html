@@ -1,0 +1,493 @@
+{% extends "master.html" %}
+{% block title %}CareerMind AI — Your AI Career Navigator{% endblock %}
+{% block nav_home %}nav-active{% endblock %}
+
+{% block content %}
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-eyebrow fade-up fade-up-d1">
+      <i data-lucide="sparkles"></i> AI-Powered Career Intelligence
+    </div>
+
+    <h1 class="hero-title fade-up fade-up-d2">
+      Navigate Your Career<br>
+      <span class="accent">With AI Precision</span>
+    </h1>
+
+    <p class="hero-sub fade-up fade-up-d3">
+      Build your profile, discover personalized career paths, understand your skill gaps,
+      and get a custom learning roadmap — all powered by advanced AI analysis.
+    </p>
+
+    <div class="hero-actions fade-up fade-up-d4">
+      {% if user.is_authenticated %}
+      <a class="btn btn-primary btn-lg" href="{% url 'chatbot' %}">
+        <i data-lucide="brain-circuit"></i> Start AI Assessment
+        <i data-lucide="arrow-right"></i>
+      </a>
+      <a class="btn btn-outline btn-lg" href="{% url 'profile' %}">
+        <i data-lucide="user"></i> My Profile
+      </a>
+      {% else %}
+      <a class="btn btn-primary btn-lg" href="{% url 'signup' %}">
+        <i data-lucide="rocket"></i> Get Started Free
+        <i data-lucide="arrow-right"></i>
+      </a>
+      <a class="btn btn-outline btn-lg" href="{% url 'login' %}">
+        <i data-lucide="log-in"></i> Sign In
+      </a>
+      {% endif %}
+    </div>
+
+    <div class="hero-stats fade-up fade-up-d5">
+      <div class="stat-item">
+        <div class="stat-num">2,400<span>+</span></div>
+        <div class="stat-lbl">Career Paths</div>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat-item">
+        <div class="stat-num">98<span>%</span></div>
+        <div class="stat-lbl">Match Accuracy</div>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat-item">
+        <div class="stat-num">50K<span>+</span></div>
+        <div class="stat-lbl">Users Guided</div>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat-item">
+        <div class="stat-num">4.9<span>★</span></div>
+        <div class="stat-lbl">User Rating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FEATURES ===================== -->
+<section class="features-section section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="badge section-label"><i data-lucide="zap"></i> Core Features</div>
+      <h2 class="section-title">Everything You Need to <span class="highlight">Level Up</span></h2>
+      <p class="section-sub">Our AI platform delivers a complete career intelligence experience from assessment to
+        employment.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card scroll-reveal">
+        <div class="feat-icon feat-icon-blue"><i data-lucide="brain-circuit"></i></div>
+        <h3>AI Career Matching</h3>
+        <p>Our AI engine matches your skills and goals against 2,400+ career paths to surface your best opportunities.
+        </p>
+        <a class="feat-link" href="{% url 'chatbot' %}">Try it now <i data-lucide="arrow-right"></i></a>
+      </div>
+
+      <div class="feature-card scroll-reveal" style="transition-delay:.08s">
+        <div class="feat-icon feat-icon-purple"><i data-lucide="target"></i></div>
+        <h3>Skill Gap Analysis</h3>
+        <p>Instantly identify what skills are missing between you and your target role with prioritized strategies.</p>
+        <a class="feat-link" href="{% url 'chatbot' %}">Analyze my skills <i data-lucide="arrow-right"></i></a>
+      </div>
+
+      <div class="feature-card scroll-reveal" style="transition-delay:.16s">
+        <div class="feat-icon feat-icon-green"><i data-lucide="map"></i></div>
+        <h3>Custom Roadmaps</h3>
+        <p>Receive a step-by-step, time-boxed learning roadmap tailored to your current level and career goals.</p>
+        <a class="feat-link" href="{% url 'chatbot' %}">Build roadmap <i data-lucide="arrow-right"></i></a>
+      </div>
+
+      <div class="feature-card scroll-reveal" style="transition-delay:.24s">
+        <div class="feat-icon feat-icon-cyan"><i data-lucide="message-square"></i></div>
+        <h3>AI Chat Assistant</h3>
+        <p>Ask anything about careers, salaries, interview prep, or learning resources. Your 24/7 AI career mentor.</p>
+        <a class="feat-link" href="{% url 'chatbot' %}">Start chatting <i data-lucide="arrow-right"></i></a>
+      </div>
+
+      <div class="feature-card scroll-reveal" style="transition-delay:.32s">
+        <div class="feat-icon feat-icon-orange"><i data-lucide="trending-up"></i></div>
+        <h3>Market Intelligence</h3>
+        <p>Stay ahead with real-time salary bands, demand trends, and emerging role insights across tech domains.</p>
+        <a class="feat-link" href="#careers">Explore careers <i data-lucide="arrow-right"></i></a>
+      </div>
+
+      <div class="feature-card scroll-reveal" style="transition-delay:.40s">
+        <div class="feat-icon feat-icon-red"><i data-lucide="shield-check"></i></div>
+        <h3>Private & Secure</h3>
+        <p>Your assessment data, career history, and profile are saved privately to your secure account.</p>
+        <a class="feat-link" href="{% url 'signup' %}">Create account <i data-lucide="arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HOW IT WORKS ===================== -->
+<section class="steps-section section" id="how-it-works">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="badge section-label"><i data-lucide="list-ordered"></i> How It Works</div>
+      <h2 class="section-title">From Profile to <span class="highlight">Career Ready</span> in 3 Steps</h2>
+      <p class="section-sub">Our streamlined process gets you from uncertainty to clarity in minutes, not months.</p>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card scroll-reveal">
+        <div class="step-num">1</div>
+        <h3>Build Your Profile</h3>
+        <p>Share your education, current skills, experience level, and career aspirations in our guided AI wizard.</p>
+        <div class="step-chips">
+          <span class="chip"><i data-lucide="graduation-cap"></i> Education</span>
+          <span class="chip"><i data-lucide="code-2"></i> Skills</span>
+          <span class="chip"><i data-lucide="target"></i> Goals</span>
+        </div>
+      </div>
+
+      <div class="step-card scroll-reveal" style="transition-delay:.12s">
+        <div class="step-num">2</div>
+        <h3>AI Analyzes Your Data</h3>
+        <p>Our AI cross-references your profile with industry benchmarks, salary data, and demand forecasts.</p>
+        <div class="step-chips">
+          <span class="chip"><i data-lucide="cpu"></i> AI Analysis</span>
+          <span class="chip"><i data-lucide="bar-chart-3"></i> Benchmarking</span>
+        </div>
+      </div>
+
+      <div class="step-card scroll-reveal" style="transition-delay:.24s">
+        <div class="step-num">3</div>
+        <h3>Get Your Roadmap</h3>
+        <p>Receive career matches with readiness scores, skill gap reports, and a custom month-by-month roadmap.</p>
+        <div class="step-chips">
+          <span class="chip"><i data-lucide="map"></i> Roadmap</span>
+          <span class="chip"><i data-lucide="award"></i> Score</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:40px;">
+      {% if user.is_authenticated %}
+      <a class="btn btn-primary btn-lg" href="{% url 'chatbot' %}">
+        <i data-lucide="play-circle"></i> Begin Assessment Now
+      </a>
+      {% else %}
+      <a class="btn btn-primary btn-lg" href="{% url 'signup' %}">
+        <i data-lucide="play-circle"></i> Start Free Assessment
+      </a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DASHBOARD (Auth only) ===================== -->
+{% if user.is_authenticated %}
+<section class="dashboard-section section-sm">
+  <div class="wrap">
+    <div class="dashboard-welcome">
+      <div class="dw-icon"><i data-lucide="layout-dashboard"></i></div>
+      <div class="dw-text">
+        <h2>Welcome back{% if user.first_name %}, {{ user.first_name }}{% endif %}!</h2>
+        <p>Your personalized career workspace is ready. Continue where you left off or start a new assessment.</p>
+      </div>
+      <a class="btn-white" href="{% url 'chatbot' %}"
+        style="font-size:.9rem; padding:10px 20px; border-radius:10px; display:inline-flex; align-items:center; gap:7px; font-weight:700; color:var(--brand); background:#fff; text-decoration:none; white-space:nowrap;">
+        <i data-lucide="plus"></i> New Assessment
+      </a>
+    </div>
+
+    <div class="dashboard-grid">
+      <div class="dash-card scroll-reveal">
+        <div class="dash-card-icon feat-icon-blue"><i data-lucide="brain-circuit"></i></div>
+        <h3>AI Career Chat</h3>
+        <p>Get personalized career advice from your AI mentor anytime.</p>
+        <a class="btn btn-primary btn-sm" href="{% url 'chatbot' %}"><i data-lucide="arrow-right"></i> Launch</a>
+      </div>
+
+      <div class="dash-card scroll-reveal" style="transition-delay:.08s">
+        <div class="dash-card-icon feat-icon-purple"><i data-lucide="user-cog"></i></div>
+        <h3>Update Profile</h3>
+        <p>Keep your career profile fresh for better AI recommendations.</p>
+        <a class="btn btn-outline btn-sm" href="{% url 'profile' %}"><i data-lucide="settings"></i> Edit</a>
+      </div>
+
+      <div class="dash-card scroll-reveal" style="transition-delay:.16s">
+        <div class="dash-card-header">
+          <h3><i data-lucide="history"></i> Recent Assessments</h3>
+          <span class="count-badge">{{ assessments|length }}</span>
+        </div>
+        {% for assessment in assessments %}
+        <a class="assessment-row" href="{% url 'assessment_detail' assessment.slug %}">
+          <div class="arow-icon"><i data-lucide="file-text"></i></div>
+          <div class="arow-info">
+            <span class="arow-date">{{ assessment.created_at|date:"M j, Y" }}</span>
+            <span class="arow-score"><i data-lucide="activity"></i> Readiness: <strong>{{ assessment.readiness_score
+                }}%</strong></span>
+          </div>
+          <div class="arow-chevron"><i data-lucide="chevron-right"></i></div>
+        </a>
+        {% empty %}
+        <div class="empty-box">
+          <i data-lucide="inbox"></i>
+          <p>No assessments yet. Start your first to see results here.</p>
+          <a class="btn btn-primary btn-sm" href="{% url 'chatbot' %}"><i data-lucide="plus"></i> Start Now</a>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ===================== CAREER CATALOG ===================== -->
+<section class="careers-section section" id="careers">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="badge section-label"><i data-lucide="briefcase"></i> Career Catalog</div>
+      <h2 class="section-title">Explore <span class="highlight">Top Career Paths</span></h2>
+      <p class="section-sub">High-demand roles with salary insights, growth trends, and skill requirements.</p>
+    </div>
+
+    <div class="career-filters">
+      <button class="filter-btn active" data-filter="all"><i data-lucide="layout-grid"></i> All</button>
+      <button class="filter-btn" data-filter="tech"><i data-lucide="code-2"></i> Tech</button>
+      <button class="filter-btn" data-filter="ai"><i data-lucide="brain-circuit"></i> AI & Data</button>
+      <button class="filter-btn" data-filter="design"><i data-lucide="pen-tool"></i> Design</button>
+      <button class="filter-btn" data-filter="business"><i data-lucide="briefcase"></i> Business</button>
+    </div>
+
+    <div class="careers-grid" id="careersGrid">
+      {% for career in careers %}
+      <article class="career-card scroll-reveal" style="transition-delay:{{ forloop.counter0 }}00ms">
+        <div class="career-card-top">
+          <span class="domain-badge"><i data-lucide="layers"></i> {{ career.domain }}</span>
+          <span class="demand-badge"><i data-lucide="trending-up"></i> {{ career.demand }}</span>
+        </div>
+        <h3>{{ career.title }}</h3>
+        <p>{{ career.summary|truncatewords:22 }}</p>
+        {% if career.salary_range %}
+        <div class="career-salary">
+          <i data-lucide="indian-rupee"></i><strong>{{ career.salary_range }}</strong>
+        </div>
+        {% endif %}
+        <div class="career-card-foot">
+          {% if user.is_authenticated %}
+          <a class="btn btn-primary btn-sm" href="{% url 'career_detail_slug' career.slug %}">
+            <i data-lucide="compass"></i> Explore
+          </a>
+          {% else %}
+          <a class="btn btn-outline btn-sm" href="{% url 'signup' %}">
+            <i data-lucide="lock"></i> Sign Up to Explore
+          </a>
+          {% endif %}
+          <div class="ai-matched"><i data-lucide="cpu"></i> AI Matched</div>
+        </div>
+      </article>
+      {% empty %}
+      <div class="empty-careers">
+        <i data-lucide="database"></i>
+        <h3>Career data loading...</h3>
+        <p>Run migrations to load the starter career catalog.</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DOMAINS ===================== -->
+<section class="domains-section section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="badge section-label"><i data-lucide="compass"></i> Domains</div>
+      <h2 class="section-title">Top <span class="highlight">Career Domains</span></h2>
+      <p class="section-sub">Specialized fields with high demand, strong salary growth, and clear career trajectories.
+      </p>
+    </div>
+
+    <div class="domains-grid">
+      {% for domain in domain_list|default:"" %}{% empty %}
+      <div class="domain-card scroll-reveal" style="transition-delay:0ms">
+        <div class="domain-icon feat-icon-blue"><i data-lucide="code-2"></i></div>
+        <h3>Software Engineering</h3>
+        <p>Web, mobile, backend, and full-stack development roles.</p>
+        <div class="domain-stats">
+          <span><i data-lucide="users"></i> 2.8M Jobs</span>
+          <span><i data-lucide="trending-up"></i> +34% Growth</span>
+        </div>
+      </div>
+      <div class="domain-card scroll-reveal" style="transition-delay:80ms">
+        <div class="domain-icon feat-icon-purple"><i data-lucide="brain-circuit"></i></div>
+        <h3>AI & Machine Learning</h3>
+        <p>LLMs, computer vision, MLOps, and AI research roles.</p>
+        <div class="domain-stats">
+          <span><i data-lucide="users"></i> 940K Jobs</span>
+          <span><i data-lucide="trending-up"></i> +42% Growth</span>
+        </div>
+      </div>
+      <div class="domain-card scroll-reveal" style="transition-delay:160ms">
+        <div class="domain-icon feat-icon-cyan"><i data-lucide="cloud"></i></div>
+        <h3>Cloud & DevOps</h3>
+        <p>AWS, Kubernetes, CI/CD pipelines, and infrastructure.</p>
+        <div class="domain-stats">
+          <span><i data-lucide="users"></i> 1.1M Jobs</span>
+          <span><i data-lucide="trending-up"></i> +28% Growth</span>
+        </div>
+      </div>
+      <div class="domain-card scroll-reveal" style="transition-delay:240ms">
+        <div class="domain-icon feat-icon-orange"><i data-lucide="pen-tool"></i></div>
+        <h3>UI/UX Design</h3>
+        <p>Product design, design systems, and user research roles.</p>
+        <div class="domain-stats">
+          <span><i data-lucide="users"></i> 620K Jobs</span>
+          <span><i data-lucide="trending-up"></i> +22% Growth</span>
+        </div>
+      </div>
+      <div class="domain-card scroll-reveal" style="transition-delay:320ms">
+        <div class="domain-icon feat-icon-green"><i data-lucide="bar-chart-3"></i></div>
+        <h3>Data Analytics</h3>
+        <p>Business intelligence, dashboards, and data strategy.</p>
+        <div class="domain-stats">
+          <span><i data-lucide="users"></i> 1.5M Jobs</span>
+          <span><i data-lucide="trending-up"></i> +31% Growth</span>
+        </div>
+      </div>
+      <div class="domain-card scroll-reveal" style="transition-delay:400ms">
+        <div class="domain-icon feat-icon-red"><i data-lucide="shield"></i></div>
+        <h3>Cyber Security</h3>
+        <p>Threat analysis, ethical hacking, and security operations.</p>
+        <div class="domain-stats">
+          <span><i data-lucide="users"></i> 750K Jobs</span>
+          <span><i data-lucide="trending-up"></i> +38% Growth</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TESTIMONIALS ===================== -->
+<section class="testimonials-section section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="badge section-label"><i data-lucide="star"></i> Success Stories</div>
+      <h2 class="section-title">Careers <span class="highlight">Transformed</span></h2>
+      <p class="section-sub">Real people, real results. See how CareerMind AI helped professionals land their dream
+        roles.</p>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="tcard scroll-reveal">
+        <div class="tcard-stars">
+          <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i
+            data-lucide="star"></i>
+        </div>
+        <p class="tcard-text">"CareerMindAI helped me pivot from a confused 3rd-year CS student to landing my dream SDE
+          internship at Microsoft! The AI roadmap gave me exact weekly milestones."</p>
+        <div class="tcard-author">
+          <div class="author-av av-blue">AS</div>
+          <div>
+            <div class="author-name">Aarav Sharma</div>
+            <div class="author-role"><i data-lucide="building-2"></i> Placed at Microsoft (L60)</div>
+          </div>
+          <div class="verified"><i data-lucide="badge-check"></i></div>
+        </div>
+      </div>
+
+      <div class="tcard scroll-reveal" style="transition-delay:.1s">
+        <div class="tcard-stars">
+          <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i
+            data-lucide="star"></i>
+        </div>
+        <p class="tcard-text">"The AI skill assessment immediately identified my gap in MLOps and LangChain. 4 months
+          later, I cleared 3 interviews with a 140% salary hike!"</p>
+        <div class="tcard-author">
+          <div class="author-av av-purple">PV</div>
+          <div>
+            <div class="author-name">Pooja Verma</div>
+            <div class="author-role"><i data-lucide="cpu"></i> AI Engineer at High-Growth Startup</div>
+          </div>
+          <div class="verified"><i data-lucide="badge-check"></i></div>
+        </div>
+      </div>
+
+      <div class="tcard scroll-reveal" style="transition-delay:.2s">
+        <div class="tcard-stars">
+          <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i
+            data-lucide="star"></i>
+        </div>
+        <p class="tcard-text">"CareerMindAI is like having a Silicon Valley career mentor in your pocket 24/7. The
+          personalized career recommendations were 100% spot on."</p>
+        <div class="tcard-author">
+          <div class="author-av av-cyan">RM</div>
+          <div>
+            <div class="author-name">Rohan Mehta</div>
+            <div class="author-role"><i data-lucide="cloud"></i> QA to Cloud Architect</div>
+          </div>
+          <div class="verified"><i data-lucide="badge-check"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA ===================== -->
+<section class="cta-section section">
+  <div class="wrap">
+    <div class="cta-box scroll-reveal">
+      <div class="cta-box-inner">
+        <div class="cta-icon-wrap"><i data-lucide="rocket"></i></div>
+        <h2>Ready to Launch Your Dream Career?</h2>
+        <p>Join 50,000+ professionals who have already discovered their ideal career path with CareerMind AI. Start free
+          — no credit card required.</p>
+        <div class="cta-actions">
+          {% if user.is_authenticated %}
+          <a class="btn-white" href="{% url 'chatbot' %}">
+            <i data-lucide="brain-circuit"></i> Start AI Assessment
+          </a>
+          {% else %}
+          <a class="btn-white" href="{% url 'signup' %}">
+            <i data-lucide="user-plus"></i> Create Free Account
+          </a>
+          <a class="btn-outline-white" href="{% url 'login' %}">
+            <i data-lucide="log-in"></i> Sign In
+          </a>
+          {% endif %}
+        </div>
+        <div class="cta-trust">
+          <span><i data-lucide="shield-check"></i> No credit card</span>
+          <span><i data-lucide="lock"></i> Private & secure</span>
+          <span><i data-lucide="zap"></i> Instant access</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+{% block extra_scripts %}
+<script>
+  lucide.createIcons();
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.scroll-reveal');
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => revealObs.observe(el));
+
+  // Career filter
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      document.querySelectorAll('.career-card').forEach(card => {
+        const t = (card.querySelector('h3')?.textContent || '').toLowerCase();
+        const d = (card.querySelector('.domain-badge')?.textContent || '').toLowerCase();
+        if (f === 'all') { card.style.display = ''; return; }
+        const kw = { tech: ['software', 'developer', 'full', 'engineer', 'stack'], ai: ['ai', 'machine', 'data', 'ml'], design: ['design', 'ux', 'ui'], business: ['product', 'manager', 'pm', 'business'] };
+        const match = (kw[f] || []).some(w => t.includes(w) || d.includes(w));
+        card.style.display = match ? '' : 'none';
+      });
+    });
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,331 @@
+{% extends "master.html" %}
+{% block title %}Explore 3,000+ ESCO Careers | CareerMind AI{% endblock %}
+{% block nav_explore %}nav-active{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="wrap">
+    <div>
+      <div class="page-header-eyebrow"><i data-lucide="compass"></i> ESCO v1.2.1 Taxonomy</div>
+      <h1>Explore {{ total_count }} Career Roles</h1>
+      <p>Search standardized occupations, inspect required skills, and jump straight into an AI fit assessment.</p>
+    </div>
+    <a class="btn btn-primary" href="{% url 'chatbot' %}">
+      <i data-lucide="brain-circuit"></i> Run AI Assessment
+    </a>
+  </div>
+</div>
+
+<div class="wrap" style="padding-top:28px; padding-bottom:56px;">
+
+  <!-- Search & Filter Bar -->
+  <form method="get" class="explore-filter-bar">
+    <div class="explore-search-wrap">
+      <i data-lucide="search"></i>
+      <input type="text" name="q" value="{{ query }}" placeholder="Search roles (e.g. data scientist, software developer, nurse, designer)..." autocomplete="off">
+    </div>
+    <select name="group" class="explore-select">
+      <option value="">All Occupation Groups</option>
+      {% for code, label in isco_groups %}
+        <option value="{{ code }}" {% if selected_group == code %}selected{% endif %}>{{ code }} · {{ label }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit" class="btn btn-primary">
+      <i data-lucide="filter"></i> Search
+    </button>
+    {% if query or selected_group %}
+      <a href="{% url 'explore_careers' %}" class="btn btn-outline">
+        <i data-lucide="x"></i> Reset
+      </a>
+    {% endif %}
+  </form>
+
+  <!-- Results Grid -->
+  <div class="explore-grid">
+    {% for occ in page_obj %}
+      <div class="explore-card">
+        <div class="explore-card-top">
+          <span class="domain-badge"><i data-lucide="layers"></i> ISCO {{ occ.isco_group|default:"ESCO" }}</span>
+          {% if occ.code %}<span class="explore-code">{{ occ.code }}</span>{% endif %}
+        </div>
+        <h3>{{ occ.preferred_label|capfirst }}</h3>
+        <p>{{ occ.description|truncatewords:24|default:"Standardized occupation profile from ESCO." }}</p>
+        <div class="explore-card-foot" style="display:flex; gap:8px;">
+          <a class="btn btn-outline btn-sm" style="flex:1;" href="{% url 'career_detail_slug' occ.slug %}">
+            <i data-lucide="arrow-right"></i> View Skills
+          </a>
+          <button type="button" class="btn btn-ghost btn-sm compare-toggle-btn" data-pk="{{ occ.pk }}" data-title="{{ occ.preferred_label|capfirst }}" onclick="toggleCompare(this)">
+            <i data-lucide="git-compare"></i> Compare
+          </button>
+        </div>
+      </div>
+    {% empty %}
+      <div class="empty-box" style="grid-column: 1 / -1;">
+        <i data-lucide="search-x"></i>
+        <p>No careers matched "{{ query }}". Try a broader keyword or reset filters.</p>
+        <a class="btn btn-primary btn-sm" href="{% url 'explore_careers' %}">Show All Careers</a>
+      </div>
+    {% endfor %}
+  </div>
+
+  <!-- Pagination -->
+  {% if page_obj.paginator.num_pages > 1 %}
+    <div class="explore-pagination">
+      {% if page_obj.has_previous %}
+        <a class="btn btn-outline btn-sm" href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{ query|urlencode }}{% endif %}{% if selected_group %}&group={{ selected_group }}{% endif %}">
+          <i data-lucide="chevron-left"></i> Previous
+        </a>
+      {% endif %}
+      <span class="explore-page-info">
+        Page <strong>{{ page_obj.number }}</strong> of {{ page_obj.paginator.num_pages }} ({{ total_count }} roles)
+      </span>
+      {% if page_obj.has_next %}
+        <a class="btn btn-outline btn-sm" href="?page={{ page_obj.next_page_number }}{% if query %}&q={{ query|urlencode }}{% endif %}{% if selected_group %}&group={{ selected_group }}{% endif %}">
+          Next <i data-lucide="chevron-right"></i>
+        </a>
+      {% endif %}
+    </div>
+  {% endif %}
+
+</div>
+
+<!-- Floating Compare Bar -->
+<div class="compare-float" id="compareFloat" style="display:none;">
+  <div id="compareNames" style="font-size:.86rem; color:var(--text);"></div>
+  <div style="display:flex; gap:8px;">
+    <button type="button" class="btn btn-primary btn-sm" id="compareOpenBtn" onclick="openCompareModal()" disabled>Compare (0/2)</button>
+    <button type="button" class="btn btn-outline btn-sm" onclick="clearCompare()">Clear</button>
+  </div>
+</div>
+
+<!-- Side-by-Side Compare Modal -->
+<div class="compare-modal-backdrop" id="compareModal" style="display:none;" onclick="if(event.target===this) closeCompareModal()">
+  <div class="compare-modal" role="dialog" aria-modal="true" aria-labelledby="compareModalTitle">
+    <div class="compare-modal-head">
+      <div>
+        <div style="font-size:.74rem; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--brand); margin-bottom:2px;">ESCO Role Comparison</div>
+        <h2 id="compareModalTitle" style="margin:0; font-size:1.18rem; color:var(--text);">Side-by-Side Comparison</h2>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm" onclick="closeCompareModal()" aria-label="Close comparison">
+        <i data-lucide="x"></i> Close
+      </button>
+    </div>
+    <div id="compareBody" class="compare-modal-body">Loading...</div>
+  </div>
+</div>
+
+<style>
+.explore-filter-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 14px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+.explore-search-wrap {
+  flex: 1 1 280px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.explore-search-wrap svg {
+  position: absolute;
+  left: 12px;
+  width: 17px;
+  height: 17px;
+  color: var(--text-3);
+}
+.explore-search-wrap input {
+  width: 100%;
+  padding: 10px 14px 10px 38px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-md);
+  font-family: var(--font);
+  font-size: .92rem;
+  color: var(--text);
+  background: var(--bg-white);
+}
+.explore-select {
+  flex: 0 1 240px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-md);
+  font-family: var(--font);
+  font-size: .9rem;
+  color: var(--text);
+  background: var(--bg-white);
+}
+.explore-search-wrap input:focus,
+.explore-select:focus {
+  outline: none;
+  border-color: var(--brand);
+}
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.explore-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: transform .15s, border-color .15s;
+}
+.explore-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand);
+}
+.explore-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.explore-code {
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--text-3);
+  background: var(--bg);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.explore-card h3 {
+  font-size: 1.02rem;
+  margin: 0 0 8px;
+  color: var(--text);
+}
+.explore-card p {
+  font-size: .85rem;
+  color: var(--text-3);
+  line-height: 1.5;
+  margin: 0 0 16px;
+  flex: 1;
+}
+.explore-card-foot { margin-top: auto; }
+.explore-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+.explore-page-info { font-size: .88rem; color: var(--text-3); }
+@media (max-width: 960px) { .explore-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 620px) { .explore-grid { grid-template-columns: 1fr; } }
+.compare-toggle-btn.is-picked { background: rgba(59,91,219,.12); color: var(--brand); font-weight: 700; }
+.compare-float {
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+  background: var(--bg-white); border: 1.5px solid var(--brand); border-radius: var(--r-lg);
+  padding: 12px 18px; box-shadow: 0 12px 32px rgba(15,23,42,.15); z-index: 900;
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap; max-width: 92vw;
+}
+.compare-modal-backdrop {
+  position: fixed; inset: 0; background: rgba(15,23,42,.58); backdrop-filter: blur(3px); z-index: 9999;
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+}
+.compare-modal {
+  background: var(--bg-white); border: 1px solid var(--border); border-radius: var(--r-lg);
+  max-width: 820px; width: 100%; max-height: calc(100vh - 48px); display: flex; flex-direction: column;
+  box-shadow: 0 24px 56px rgba(15,23,42,.25); overflow: hidden;
+}
+.compare-modal-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 18px 22px; border-bottom: 1px solid var(--border); background: var(--bg-white); flex-shrink: 0;
+}
+.compare-modal-body {
+  padding: 20px 22px; overflow-y: auto; font-size: .88rem; color: var(--text-2);
+}
+.compare-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+@media (max-width: 640px) {
+  .compare-cols { grid-template-columns: 1fr; }
+  .compare-modal-backdrop { padding: 12px; }
+  .compare-modal { max-height: calc(100vh - 24px); }
+}
+</style>
+<script>
+const pickedCompare = [];
+function renderCompareBar() {
+  const bar = document.getElementById('compareFloat');
+  const names = document.getElementById('compareNames');
+  const btn = document.getElementById('compareOpenBtn');
+  if (!pickedCompare.length) { bar.style.display = 'none'; return; }
+  bar.style.display = 'flex';
+  names.innerHTML = '<strong>Selected:</strong> ' + pickedCompare.map(x => x.title).join(' vs ');
+  btn.textContent = 'Compare (' + pickedCompare.length + '/2)';
+  btn.disabled = pickedCompare.length < 2;
+}
+function toggleCompare(btn) {
+  const pk = btn.dataset.pk, title = btn.dataset.title;
+  const idx = pickedCompare.findIndex(x => x.pk === pk);
+  if (idx >= 0) {
+    pickedCompare.splice(idx, 1);
+    btn.classList.remove('is-picked');
+  } else {
+    if (pickedCompare.length >= 2) {
+      const removed = pickedCompare.shift();
+      const oldBtn = document.querySelector('.compare-toggle-btn[data-pk="' + removed.pk + '"]');
+      if (oldBtn) oldBtn.classList.remove('is-picked');
+    }
+    pickedCompare.push({ pk, title });
+    btn.classList.add('is-picked');
+  }
+  renderCompareBar();
+}
+function clearCompare() {
+  pickedCompare.length = 0;
+  document.querySelectorAll('.compare-toggle-btn.is-picked').forEach(b => b.classList.remove('is-picked'));
+  renderCompareBar();
+}
+function closeCompareModal() {
+  document.getElementById('compareModal').style.display = 'none';
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCompareModal(); });
+async function openCompareModal() {
+  if (pickedCompare.length < 2) return;
+  const modal = document.getElementById('compareModal');
+  const body = document.getElementById('compareBody');
+  modal.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+  body.innerHTML = 'Loading ESCO comparison...';
+  if (window.lucide) lucide.createIcons();
+  try {
+    const res = await fetch('{% url "career_compare_api" %}?pk1=' + pickedCompare[0].pk + '&pk2=' + pickedCompare[1].pk);
+    const d = await res.json();
+    const pills = (arr, cls) => arr.length ? arr.map(s => '<span class="skill-tag ' + cls + '">' + s + '</span>').join('') : '<span style="color:var(--text-3);">None</span>';
+    const detailBase = '{% url "career_detail" %}';
+    body.innerHTML =
+      '<div style="background:var(--bg); border:1px solid var(--border); border-radius:var(--r-md); padding:14px;">' +
+        '<div style="font-weight:700; color:var(--text); margin-bottom:8px;">Shared Essential Skills (' + d.shared_skills.length + ')</div>' +
+        '<div class="skill-tags">' + pills(d.shared_skills, 'skill-tag-have') + '</div>' +
+      '</div>' +
+      '<div class="compare-cols">' +
+        '<div style="background:var(--bg-white); border:1px solid var(--border); border-radius:var(--r-md); padding:16px; display:flex; flex-direction:column;">' +
+          '<h3 style="margin:0 0 4px; font-size:1.02rem; color:var(--text);">' + d.career1.title + '</h3>' +
+          '<div style="font-size:.78rem; color:var(--text-3); margin-bottom:12px;">ISCO ' + d.career1.isco + ' · Unique essential skills (' + d.career1.unique_skills.length + ')</div>' +
+          '<div class="skill-tags" style="margin-bottom:14px; flex:1;">' + pills(d.career1.unique_skills, 'skill-tag-miss') + '</div>' +
+          '<a class="btn btn-outline btn-sm btn-full" href="/careers/' + d.career1.slug + '/">View Full Role Detail</a>' +
+        '</div>' +
+        '<div style="background:var(--bg-white); border:1px solid var(--border); border-radius:var(--r-md); padding:16px; display:flex; flex-direction:column;">' +
+          '<h3 style="margin:0 0 4px; font-size:1.02rem; color:var(--text);">' + d.career2.title + '</h3>' +
+          '<div style="font-size:.78rem; color:var(--text-3); margin-bottom:12px;">ISCO ' + d.career2.isco + ' · Unique essential skills (' + d.career2.unique_skills.length + ')</div>' +
+          '<div class="skill-tags" style="margin-bottom:14px; flex:1;">' + pills(d.career2.unique_skills, 'skill-tag-miss') + '</div>' +
+          '<a class="btn btn-outline btn-sm btn-full" href="/careers/' + d.career2.slug + '/">View Full Role Detail</a>' +
+        '</div>' +
+      '</div>';
+  } catch (_) {
+    body.innerHTML = 'Could not load comparison.';
+  }
+}
+</script>
+{% endblock %}

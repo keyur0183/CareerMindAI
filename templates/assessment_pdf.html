@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>CareerMind AI Report — {{ assessment.slug }}</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 14mm 14mm 16mm 14mm;
+      @frame footer {
+        -pdf-frame-content: footerContent;
+        bottom: 6mm;
+        margin-left: 14mm;
+        margin-right: 14mm;
+        height: 8mm;
+      }
+    }
+    body {
+      font-family: Helvetica, Arial, sans-serif;
+      color: #0f1117;
+      font-size: 10pt;
+      line-height: 1.45;
+      background-color: #ffffff;
+    }
+    .header-bar {
+      background-color: #3b5bdb;
+      color: #ffffff;
+      padding: 16px 20px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+    .header-brand {
+      font-size: 16pt;
+      font-weight: bold;
+      margin: 0 0 3px 0;
+    }
+    .header-sub {
+      font-size: 9pt;
+      color: #e0e7ff;
+      margin: 0;
+    }
+    .score-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14px;
+    }
+    .score-box {
+      background-color: #eef1ff;
+      border: 1px solid #93a9f5;
+      padding: 12px;
+      text-align: center;
+      width: 24%;
+    }
+    .score-num {
+      font-size: 22pt;
+      font-weight: bold;
+      color: #3b5bdb;
+    }
+    .score-lbl {
+      font-size: 8pt;
+      color: #4a5068;
+      text-transform: uppercase;
+    }
+    .meta-box {
+      background-color: #f5f6fa;
+      border: 1px solid #d8dce8;
+      padding: 10px 14px;
+      vertical-align: top;
+    }
+    .meta-row {
+      margin-bottom: 4px;
+      font-size: 9.5pt;
+    }
+    .section-title {
+      font-size: 12pt;
+      font-weight: bold;
+      color: #3b5bdb;
+      border-bottom: 1.5px solid #d8dce8;
+      padding-bottom: 4px;
+      margin: 14px 0 8px 0;
+    }
+    .chart-wrap {
+      text-align: center;
+      margin: 8px 0 12px 0;
+      padding: 8px;
+      border: 1px solid #d8dce8;
+      background-color: #f5f6fa;
+    }
+    .chart-img {
+      width: 500px;
+    }
+    .card {
+      border: 1px solid #d8dce8;
+      background-color: #ffffff;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .card-head {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 6px;
+    }
+    .card-title {
+      font-size: 11pt;
+      font-weight: bold;
+      color: #0f1117;
+    }
+    .badge-cv {
+      background-color: #eef1ff;
+      color: #2f4ac4;
+      font-size: 8pt;
+      font-weight: bold;
+      padding: 2px 6px;
+    }
+    .badge-goal {
+      background-color: #ede9fe;
+      color: #7c3aed;
+      font-size: 8pt;
+      font-weight: bold;
+      padding: 2px 6px;
+    }
+    .kpi-line {
+      font-size: 9pt;
+      color: #2d3142;
+      margin-bottom: 6px;
+    }
+    .skills-grid {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 6px;
+    }
+    .skills-col-have {
+      width: 50%;
+      vertical-align: top;
+      background-color: #e6f7f2;
+      border: 1px solid #a7f3d0;
+      padding: 6px 8px;
+      font-size: 8.5pt;
+    }
+    .skills-col-miss {
+      width: 50%;
+      vertical-align: top;
+      background-color: #fee2e2;
+      border: 1px solid #fecaca;
+      padding: 6px 8px;
+      font-size: 8.5pt;
+    }
+    .roadmap-box {
+      background-color: #f5f6fa;
+      border-left: 3px solid #3b5bdb;
+      padding: 6px 8px;
+      margin-top: 6px;
+      font-size: 8.5pt;
+    }
+    .footer-text {
+      font-size: 8pt;
+      color: #7a829a;
+      text-align: center;
+      border-top: 1px solid #d8dce8;
+      padding-top: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header-bar">
+    <div class="header-brand">CareerMind AI — Career Assessment Report</div>
+    <div class="header-sub">
+      Candidate: {{ user.get_full_name|default:user.username }} · Generated {{ assessment.created_at|date:"M j, Y" }} · ESCO v1.2.1 AI Engine
+    </div>
+  </div>
+
+  <table class="score-table">
+    <tr>
+      <td class="score-box">
+        <div class="score-num">{{ assessment.readiness_score }}%</div>
+        <div class="score-lbl">Readiness Score</div>
+      </td>
+      <td class="meta-box">
+        <div class="meta-row"><strong>Education:</strong> {{ assessment.education|default:"Not specified" }}{% if assessment.field_of_study %} ({{ assessment.field_of_study }}){% endif %}</div>
+        <div class="meta-row"><strong>Career Goal:</strong> {{ assessment.career_goal|default:"Not specified" }}</div>
+        <div class="meta-row"><strong>Interests:</strong> {{ assessment.interests|default:"Not specified" }}</div>
+        <div class="meta-row"><strong>Skills Profile:</strong> {{ assessment.skills|default:"None listed"|truncatechars:140 }}</div>
+      </td>
+    </tr>
+  </table>
+
+  {% if skills_chart %}
+    <div class="section-title">Skills-Wise Match &amp; Gap Analytics</div>
+    <div class="chart-wrap">
+      <img src="{{ skills_chart }}" class="chart-img" alt="Skills Chart">
+    </div>
+  {% endif %}
+
+  <div class="section-title">CV &amp; Skills Based Career Predictions</div>
+  {% for career in assessment.recommendations %}
+    <div class="card">
+      <table class="card-head">
+        <tr>
+          <td class="card-title">#{{ forloop.counter }} {{ career.title }}</td>
+          <td align="right"><span class="badge-cv">{{ career.prediction_type|default:"CV-Based" }} · {{ career.match_score }}% Match</span></td>
+        </tr>
+      </table>
+      <div class="kpi-line">
+        <strong>Skill Coverage:</strong> {{ career.skill_coverage }}% &nbsp;|&nbsp;
+        <strong>Skill Gap:</strong> {{ career.gap_pct }}% &nbsp;|&nbsp;
+        <strong>Domain / ISCO:</strong> {{ career.domain|default:"ESCO" }}
+      </div>
+      <table class="skills-grid">
+        <tr>
+          <td class="skills-col-have">
+            <strong style="color:#0d9e6e;">Matched Skills ({{ career.matched_skills|length }}):</strong><br>
+            {{ career.matched_skills|join:", "|default:"Profile & experience alignment" }}
+          </td>
+          <td class="skills-col-miss">
+            <strong style="color:#dc2626;">Missing Skills to Bridge ({{ career.missing_skills|length }}):</strong><br>
+            {{ career.missing_skills|join:", "|default:"None — core skills covered!" }}
+          </td>
+        </tr>
+      </table>
+      {% if career.tiered_roadmap %}
+        <div class="roadmap-box">
+          <strong>3-Tier Learning Roadmap:</strong><br>
+          {% for tier in career.tiered_roadmap %}
+            <strong>{{ tier.tier }}. {{ tier.level }}:</strong> {{ tier.focus }}<br>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  {% empty %}
+    <p>No CV-based recommendations recorded for this assessment.</p>
+  {% endfor %}
+
+  {% if assessment.goal_recommendations %}
+    <div class="section-title">Career Goal &amp; Interests Based Predictions</div>
+    {% for career in assessment.goal_recommendations %}
+      <div class="card">
+        <table class="card-head">
+          <tr>
+            <td class="card-title">#{{ forloop.counter }} {{ career.title }}</td>
+            <td align="right"><span class="badge-goal">{{ career.prediction_type|default:"Goal-Based" }} · {{ career.match_score }}% Match</span></td>
+          </tr>
+        </table>
+        <div class="kpi-line">
+          <strong>Skill Coverage:</strong> {{ career.skill_coverage }}% &nbsp;|&nbsp;
+          <strong>Skill Gap:</strong> {{ career.gap_pct }}%
+        </div>
+        <table class="skills-grid">
+          <tr>
+            <td class="skills-col-have">
+              <strong style="color:#0d9e6e;">Matched Skills ({{ career.matched_skills|length }}):</strong><br>
+              {{ career.matched_skills|join:", "|default:"Goal & interest alignment" }}
+            </td>
+            <td class="skills-col-miss">
+              <strong style="color:#dc2626;">Missing Skills to Bridge ({{ career.missing_skills|length }}):</strong><br>
+              {{ career.missing_skills|join:", "|default:"None — core skills covered!" }}
+            </td>
+          </tr>
+        </table>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  <div id="footerContent" class="footer-text">
+    CareerMind AI · Personalized ESCO v1.2.1 Career Intelligence Report · Page <pdf:pagenumber> of <pdf:pagecount>
+  </div>
+</body>
+</html>

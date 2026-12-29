@@ -1,0 +1,170 @@
+{% extends "master.html" %}
+{% block title %}{{ title }} | CareerMind AI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="wrap">
+    <div>
+      <div class="page-header-eyebrow">
+        <i data-lucide="briefcase"></i> {% if is_esco %}ESCO Occupation Detail{% else %}Career Detail{% endif %}
+      </div>
+      <h1>{{ title }}</h1>
+      <p>{{ domain }} · {{ experience_level }}</p>
+    </div>
+    <a class="btn btn-primary" href="{% url 'chatbot' %}">
+      <i data-lucide="cpu"></i> Assess My Fit
+    </a>
+  </div>
+</div>
+
+<div class="wrap detail-page">
+
+  <a class="back-link" href="{% url 'chatbot' %}">
+    <i data-lucide="arrow-left"></i> Back to Assessment
+  </a>
+
+  <!-- Header Card -->
+  <div class="detail-header">
+    <div class="detail-meta">
+      <span class="domain-badge"><i data-lucide="layers"></i> {{ domain }}</span>
+      <span class="demand-badge"><i data-lucide="trending-up"></i> {{ demand }}</span>
+    </div>
+    <h1>{{ title }}</h1>
+    <p>{{ summary }}</p>
+    <div class="detail-tags">
+      {% if salary_range %}
+      <span class="detail-tag detail-tag-salary"><i data-lucide="indian-rupee"></i> {{ salary_range }}</span>
+      {% endif %}
+      <span class="detail-tag detail-tag-demand"><i data-lucide="trending-up"></i> {{ demand }}</span>
+      <span class="detail-tag"><i data-lucide="check-circle"></i> {{ essential_skills|length }} essential skills</span>
+      {% if optional_skills %}
+      <span class="detail-tag"><i data-lucide="plus-circle"></i> {{ optional_skills|length }} optional skills</span>
+      {% endif %}
+    </div>
+
+    {% if alt_titles %}
+    <div
+      style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border); font-size:.84rem; color:var(--text-3);">
+      <strong style="color:var(--text-2);">Alternative titles:</strong> {{ alt_titles|join:", " }}
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- Two-column layout -->
+  <div class="detail-layout">
+    <div>
+      <!-- Essential Skills (with matched vs gap highlighting) -->
+      <div class="detail-section">
+        <h2><i data-lucide="code-2"></i> Essential Skills ({{ essential_skills|length }})</h2>
+
+        {% if matched_essential %}
+        <div style="margin-bottom:14px;">
+          <div
+            style="font-size:.8rem; font-weight:700; color:var(--text-3); margin-bottom:8px; display:flex; align-items:center; gap:5px;">
+            <i data-lucide="check-circle" style="width:.9rem; height:.9rem; color:var(--green);"></i> Already in your
+            profile ({{ matched_essential|length }})
+          </div>
+          <div class="skill-tags">
+            {% for skill in matched_essential %}
+            <span class="skill-tag skill-tag-have"><i data-lucide="check"></i> {{ skill }}</span>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+
+        {% if missing_essential %}
+        <div>
+          <div
+            style="font-size:.8rem; font-weight:700; color:var(--text-3); margin-bottom:8px; display:flex; align-items:center; gap:5px;">
+            <i data-lucide="alert-circle" style="width:.9rem; height:.9rem; color:var(--orange);"></i> Skills to develop
+            ({{ missing_essential|length }})
+          </div>
+          <div class="skill-tags">
+            {% for skill in missing_essential %}
+            <span class="skill-tag skill-tag-miss"><i data-lucide="plus"></i> {{ skill }}</span>
+            {% endfor %}
+          </div>
+        </div>
+        {% elif not matched_essential %}
+        <div class="skills-tags">
+          {% for skill in essential_skills %}
+          <span class="tag-pill">{{ skill }}</span>
+          {% empty %}
+          <p style="font-size:.88rem; color:var(--text-muted);">No skills listed yet.</p>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+
+      {% if optional_skills %}
+      <!-- Optional Skills -->
+      <div class="detail-section">
+        <h2><i data-lucide="sparkles"></i> Optional / Bonus Skills ({{ optional_skills|length }})</h2>
+        <div class="skills-tags">
+          {% for skill in optional_skills %}
+          <span class="tag-pill">{{ skill }}</span>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
+      <!-- Roadmap -->
+      <div class="detail-section">
+        <h2><i data-lucide="map"></i> Suggested Roadmap</h2>
+        <div class="roadmap-ol">
+          {% for step in roadmap %}
+          <div class="roadmap-ol-item">
+            <div class="roadmap-step-num">{{ forloop.counter }}</div>
+            <div>
+              <strong>{{ step.title }}</strong>
+              {% if step.detail %}<br><span style="color:var(--text-3); font-size:.88rem;">{{ step.detail }}</span>{% endif %}
+            </div>
+          </div>
+          {% empty %}
+          <div class="roadmap-ol-item">
+            <div class="roadmap-step-num">1</div>
+            <div>Build foundations, create a relevant project, and practice role-specific interviews.</div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <aside>
+      <!-- Learning Resources -->
+      <div class="detail-section" style="margin-bottom:0;">
+        <h2><i data-lucide="book-open"></i> Learning Resources</h2>
+        <div class="learning-list">
+          {% for link in learning_links %}
+          <a class="learning-item" href="{{ link.url }}" target="_blank" rel="noopener noreferrer">
+            <i data-lucide="external-link"></i> {{ link.title }}
+          </a>
+          {% empty %}
+          <p style="font-size:.86rem; color:var(--text-3); line-height:1.55;">
+            {% if is_esco %}
+            Focus on the <strong>Essential Skills</strong> listed on the left and use free platforms like Coursera,
+            freeCodeCamp, Kaggle, or official documentation to build 1-2 portfolio projects.
+            {% else %}
+            Ask a staff administrator to add curated learning links for this role.
+            {% endif %}
+          </p>
+          {% endfor %}
+        </div>
+        <div style="margin-top:20px; display:flex; flex-direction:column; gap:8px;">
+          <a class="btn btn-primary btn-full" href="{% url 'career_roadmap' %}?q={{ title|urlencode }}">
+            <i data-lucide="map"></i> View Step-by-Step Learning Roadmap
+          </a>
+          <a class="btn btn-outline btn-full" href="{% url 'chatbot' %}">
+            <i data-lucide="cpu"></i> Assess My Fit for This Role
+          </a>
+          <a class="btn btn-outline btn-full" href="{% url 'profile' %}">
+            <i data-lucide="user"></i> View My Profile
+          </a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+</div>
+{% endblock %}

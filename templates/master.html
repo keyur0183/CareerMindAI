@@ -1,0 +1,321 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CareerMind AI — Discover personalized career paths, skill gaps, and AI-powered learning roadmaps.">
+  <title>{% block title %}CareerMind AI{% endblock %}</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <!-- Master Stylesheet -->
+  <link rel="stylesheet" href="{% static 'css/master.css' %}">
+
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+  <!-- ======================================================
+       NAVBAR
+  ====================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+
+      <!-- Logo -->
+      <a class="nav-logo" href="{% url 'home' %}">
+        <div class="logo-mark">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M11 2L13.5 7.5H19.5L14.75 11.25L16.75 17L11 13.5L5.25 17L7.25 11.25L2.5 7.5H8.5L11 2Z" fill="white" opacity="0.9"/>
+            <circle cx="11" cy="11" r="3" fill="white" opacity="0.5"/>
+          </svg>
+        </div>
+        <span class="logo-text">CareerMind<strong>AI</strong></span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link {% block nav_home %}{% endblock %}" href="{% url 'home' %}">Home</a>
+        <a class="nav-link {% block nav_explore %}{% endblock %}" href="{% url 'explore_careers' %}">Explore Careers</a>
+        <a class="nav-link {% block nav_roadmap %}{% endblock %}" href="{% url 'career_roadmap' %}">Career Roadmap</a>
+        {% if user.is_authenticated %}
+          <a class="nav-link {% block nav_assess %}{% endblock %}" href="{% url 'chatbot' %}">Assessment</a>
+          <a class="nav-link {% block nav_profile %}{% endblock %}" href="{% url 'profile' %}">Profile</a>
+          {% if user.is_staff %}
+            <a class="nav-link" href="{% url 'admin:index' %}">Admin</a>
+          {% endif %}
+        {% endif %}
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="nav-right">
+        {% if user.is_authenticated %}
+          <div class="user-pill" id="userPill">
+            <div class="user-pill-avatar">{{ user.first_name|first|upper }}{{ user.last_name|first|upper }}</div>
+            <span class="user-pill-name">{{ user.first_name|default:user.username }}</span>
+            <i data-lucide="chevron-down" class="user-pill-caret"></i>
+            <div class="user-dropdown" id="userDropdown">
+              <div class="dropdown-info">
+                <div class="dropdown-avatar">{{ user.first_name|first|upper }}{{ user.last_name|first|upper }}</div>
+                <div>
+                  <div class="dropdown-fullname">{{ user.first_name }} {{ user.last_name }}</div>
+                  <div class="dropdown-email">{{ user.email }}</div>
+                </div>
+              </div>
+              <div class="dropdown-sep"></div>
+              <a class="dropdown-item" href="{% url 'profile' %}">
+                <i data-lucide="user"></i> My Profile
+              </a>
+              <a class="dropdown-item" href="{% url 'chatbot' %}">
+                <i data-lucide="brain-circuit"></i> AI Assessment
+              </a>
+              <div class="dropdown-sep"></div>
+              <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button class="dropdown-item dropdown-logout" type="submit">
+                  <i data-lucide="log-out"></i> Sign Out
+                </button>
+              </form>
+            </div>
+          </div>
+        {% else %}
+          <a class="btn-ghost-nav" href="{% url 'login' %}">Sign In</a>
+          <a class="btn-primary-nav" href="{% url 'signup' %}">Get Started <i data-lucide="arrow-right"></i></a>
+        {% endif %}
+
+        <!-- Hamburger -->
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a class="mobile-link" href="{% url 'home' %}"><i data-lucide="home"></i> Home</a>
+      <a class="mobile-link" href="{% url 'explore_careers' %}"><i data-lucide="compass"></i> Explore Careers</a>
+      <a class="mobile-link" href="{% url 'career_roadmap' %}"><i data-lucide="map"></i> Career Roadmap</a>
+      {% if user.is_authenticated %}
+        <a class="mobile-link" href="{% url 'chatbot' %}"><i data-lucide="brain-circuit"></i> Assessment</a>
+        <a class="mobile-link" href="{% url 'profile' %}"><i data-lucide="user"></i> Profile</a>
+        <div class="mobile-sep"></div>
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button class="mobile-link mobile-logout" type="submit"><i data-lucide="log-out"></i> Sign Out</button>
+        </form>
+      {% else %}
+        <a class="mobile-link" href="{% url 'login' %}"><i data-lucide="log-in"></i> Sign In</a>
+        <a class="mobile-link mobile-cta" href="{% url 'signup' %}"><i data-lucide="user-plus"></i> Create Account</a>
+      {% endif %}
+    </div>
+  </header>
+
+  <!-- ======================================================
+       FLASH MESSAGES
+  ====================================================== -->
+  {% if messages %}
+    <div class="flash-stack" id="flashStack">
+      {% for message in messages %}
+        <div class="flash {% if message.tags == 'error' %}flash-error{% elif message.tags == 'success' %}flash-success{% else %}flash-info{% endif %}">
+          {% if message.tags == 'error' %}<i data-lucide="x-circle"></i>
+          {% elif message.tags == 'success' %}<i data-lucide="check-circle"></i>
+          {% else %}<i data-lucide="info"></i>{% endif %}
+          <span>{{ message }}</span>
+          <button class="flash-close" onclick="this.parentElement.remove()"><i data-lucide="x"></i></button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <!-- ======================================================
+       RUNTIME PAGE LOADER
+  ====================================================== -->
+  <div class="page-loader" id="pageLoader" aria-hidden="true">
+    <div class="page-loader-card">
+      <div class="page-loader-ring"></div>
+      <div class="page-loader-title">CareerMind<strong>AI</strong></div>
+      <div class="page-loader-msg" id="pageLoaderMsg">Loading...</div>
+    </div>
+  </div>
+
+  <!-- ======================================================
+       PAGE CONTENT
+  ====================================================== -->
+  <main class="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- ======================================================
+       FOOTER
+  ====================================================== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="nav-logo" href="{% url 'home' %}">
+            <div class="logo-mark logo-mark-sm">
+              <svg width="16" height="16" viewBox="0 0 22 22" fill="none">
+                <path d="M11 2L13.5 7.5H19.5L14.75 11.25L16.75 17L11 13.5L5.25 17L7.25 11.25L2.5 7.5H8.5L11 2Z" fill="white" opacity="0.9"/>
+              </svg>
+            </div>
+            <span class="logo-text">CareerMind<strong>AI</strong></span>
+          </a>
+          <p class="footer-tagline">Your AI-powered career intelligence platform. Discover, plan, and grow.</p>
+        </div>
+        <div class="footer-links-group">
+          <div class="footer-col">
+            <h5>Platform</h5>
+            <a href="{% url 'home' %}">Home</a>
+            {% if user.is_authenticated %}
+              <a href="{% url 'chatbot' %}">AI Assessment</a>
+              <a href="{% url 'profile' %}">My Profile</a>
+            {% else %}
+              <a href="{% url 'signup' %}">Get Started</a>
+              <a href="{% url 'login' %}">Sign In</a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 CareerMind AI. Career suggestions are informational and not guarantees of employment or salary.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================
+       GLOBAL SCRIPTS
+  ====================================================== -->
+  <script>
+    // Init Lucide
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+
+    // Navbar scroll shadow
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('nav-scrolled', window.scrollY > 10);
+    }, { passive: true });
+
+    // Hamburger / Mobile drawer
+    const hamburger = document.getElementById('hamburger');
+    const drawer = document.getElementById('mobileDrawer');
+    hamburger?.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      drawer.classList.toggle('open');
+    });
+
+    // User pill dropdown
+    const userPill = document.getElementById('userPill');
+    const userDropdown = document.getElementById('userDropdown');
+    userPill?.addEventListener('click', e => {
+      e.stopPropagation();
+      userDropdown.classList.toggle('show');
+      userPill.classList.toggle('active');
+    });
+    document.addEventListener('click', () => {
+      userDropdown?.classList.remove('show');
+      userPill?.classList.remove('active');
+    });
+
+    // Auto-dismiss flash messages
+    setTimeout(() => {
+      document.querySelectorAll('.flash').forEach(f => f.style.opacity = '0');
+    }, 5000);
+
+    // Global Runtime Page Loader
+    (function () {
+      const loader = document.getElementById('pageLoader');
+      const loaderMsg = document.getElementById('pageLoaderMsg');
+      if (!loader) return;
+
+      function showLoader(msg) {
+        if (loaderMsg && msg) loaderMsg.textContent = msg;
+        loader.classList.add('active');
+      }
+      function hideLoader() {
+        loader.classList.remove('active');
+      }
+
+      window.addEventListener('DOMContentLoaded', hideLoader);
+      window.addEventListener('pageshow', hideLoader);
+
+      document.addEventListener('click', e => {
+        const link = e.target.closest('a[href]');
+        if (!link) return;
+        const href = link.getAttribute('href') || '';
+        if (
+          e.ctrlKey || e.metaKey || e.shiftKey || e.altKey ||
+          link.target === '_blank' ||
+          link.hasAttribute('download') ||
+          link.hasAttribute('data-no-loader') ||
+          href.startsWith('#') ||
+          href.startsWith('javascript:') ||
+          href.includes('/pdf/')
+        ) return;
+        showLoader('Loading page...');
+      });
+
+      document.addEventListener('submit', e => {
+        const form = e.target;
+        if (!form || form.id === 'chatForm' || form.hasAttribute('data-no-loader')) return;
+        const isAssess = form.querySelector('[name="assessment-submit"]');
+        showLoader(isAssess ? 'Analyzing your profile with ESCO AI...' : 'Processing...');
+      });
+    })();
+  </script>
+
+  {% block extra_scripts %}{% endblock %}
+  <script>
+    // ESCO Skill Autocomplete for #id_skills on Assessment & Profile pages
+    (function () {
+      const skillsEl = document.getElementById('id_skills');
+      if (!skillsEl) return;
+      const box = document.createElement('div');
+      box.className = 'esco-ac-box';
+      box.style.cssText = 'display:none; position:relative; margin-top:6px; background:#fff; border:1px solid var(--border); border-radius:var(--r-md); box-shadow:0 8px 20px rgba(15,23,42,.08); max-height:190px; overflow-y:auto; z-index:40;';
+      skillsEl.insertAdjacentElement('afterend', box);
+
+      let timer = null;
+      skillsEl.addEventListener('input', () => {
+        clearTimeout(timer);
+        const parts = skillsEl.value.split(',');
+        const term = (parts[parts.length - 1] || '').trim();
+        if (term.length < 2) { box.style.display = 'none'; return; }
+        timer = setTimeout(async () => {
+          try {
+            const res = await fetch('{% url "skill_autocomplete" %}?q=' + encodeURIComponent(term));
+            const data = await res.json();
+            if (!data.skills || !data.skills.length) { box.style.display = 'none'; return; }
+            box.innerHTML = '';
+            data.skills.forEach(sk => {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.textContent = sk;
+              btn.style.cssText = 'display:block; width:100%; text-align:left; padding:8px 12px; border:0; border-bottom:1px solid var(--border); background:#fff; color:var(--text); font-size:.86rem; font-family:var(--font); cursor:pointer;';
+              btn.onmouseenter = () => btn.style.background = 'var(--bg)';
+              btn.onmouseleave = () => btn.style.background = '#fff';
+              btn.onclick = () => {
+                const cur = skillsEl.value.split(',').slice(0, -1).map(s => s.trim()).filter(Boolean);
+                if (!cur.some(s => s.toLowerCase() === sk.toLowerCase())) cur.push(sk);
+                skillsEl.value = cur.join(', ') + ', ';
+                box.style.display = 'none';
+                skillsEl.focus();
+              };
+              box.appendChild(btn);
+            });
+            box.style.display = 'block';
+          } catch (_) { box.style.display = 'none'; }
+        }, 180);
+      });
+      document.addEventListener('click', e => {
+        if (e.target !== skillsEl && !box.contains(e.target)) box.style.display = 'none';
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,411 @@
+Job_Title_Normalized,Frequency,Career_Category,Mapping_Status
+housewife,3,,Excluded - Not a usable job title
+tata projects ltd,1,,Excluded - Not a usable job title
+cultfit,1,,Excluded - Not a usable job title
+felix healtcare pvt ltd,1,,Excluded - Not a usable job title
+previously worked,1,,Excluded - Not a usable job title
+intern at innodatatics,1,,Excluded - Not a usable job title
+zigna ai pvt ltd,1,,Excluded - Not a usable job title
+jumio document verification team,1,,Excluded - Not a usable job title
+apprentice dp world navi mumbai,1,,Excluded - Not a usable job title
+still working jbm auto pvt ltd company engineering quality department,1,,Excluded - Not a usable job title
+mahindra and mahindra financial services limited,1,,Excluded - Not a usable job title
+hdfc bank,1,,Excluded - Not a usable job title
+salem farmers producer company/current job appen,1,,Excluded - Not a usable job title
+mahendra next wealth it pvt ltd.malasamuthiram,1,,Excluded - Not a usable job title
+not working,1,,Excluded - Not a usable job title
+computer software engineer,27,Software Development,Mapped - Exact title
+mechanical engineer,23,Engineering,Mapped - Exact title
+data analyst,23,Data & Analytics,Mapped - Exact title
+business analyst,20,Data & Analytics,Mapped - Exact title
+software engineer,17,Software Development,Mapped - Exact title
+teacher,16,Education,Mapped - Exact title
+software developer,16,Software Development,Mapped - Exact title
+civil & structural engineer,15,Engineering,Mapped - Exact title
+teaching,9,Education,Mapped - Exact title
+sales executive,9,Sales & Marketing,Mapped - Exact title
+mechanical design engineer,9,Engineering,Mapped - Exact title
+associate engineer,8,Engineering,Mapped - Exact title
+design engineer,8,Design & Creative,Mapped - Exact title
+data engineer,8,Data & Analytics,Mapped - Exact title
+java developer,8,Software Development,Mapped - Exact title
+research associate,7,Research & Science,Mapped - Exact title
+data scientist,7,AI & Data Science,Mapped - Exact title
+assistant professor,7,Education,Mapped - Exact title
+site engineer,6,Engineering,Mapped - Exact title
+back end developer,6,Software Development,Mapped - Exact title
+web developer,6,Software Development,Mapped - Exact title
+project manager,5,Business Operations & Management,Mapped - Exact title
+marketing manager,5,Sales & Marketing,Mapped - Exact title
+tele-caller,5,Sales & Marketing,Mapped - Exact title
+financial analyst,5,Finance & Accounting,Mapped - Exact title
+associate software engineer,5,Software Development,Mapped - Exact title
+front end developer,5,Software Development,Mapped - Exact title
+assistant system engineer trainee,4,Engineering,Mapped - Exact title
+hr,4,Human Resources,Mapped - Exact title
+devops engineer,4,IT & Infrastructure,Mapped - Exact title
+production engineer,4,Engineering,Mapped - Exact title
+software tester,4,Software Development,Mapped - Exact title
+sales,4,Sales & Marketing,Mapped - Exact title
+hr executive,4,Human Resources,Mapped - Exact title
+programmer,4,Software Development,Mapped - Exact title
+medical practitioner,4,Healthcare & Life Sciences,Mapped - Exact title
+sql developer,3,Software Development,Mapped - Exact title
+civil engineer,3,Engineering,Mapped - Exact title
+company secretary,3,Finance & Accounting,Mapped - Exact title
+instrumentation and control engineer,3,Engineering,Mapped - Exact title
+asp.net developer,3,Software Development,Mapped - Exact title
+mobile application developer,2,Software Development,Mapped - Exact title
+maintenance engineer-mechanical,2,Engineering,Mapped - Exact title
+structural engineer,2,Engineering,Mapped - Exact title
+lecturer,2,Education,Mapped - Exact title
+digital/social media marketer,2,Sales & Marketing,Mapped - Exact title
+law intern,2,Law & Compliance,Mapped - Exact title
+marketing executive,2,Sales & Marketing,Mapped - Exact title
+accountant,2,Finance & Accounting,Mapped - Exact title
+business development manager,2,Sales & Marketing,Mapped - Exact title
+ml engineer,2,AI & Data Science,Mapped - Exact title
+assistent engineer,2,Engineering,Mapped - Exact title
+dot net developer,2,Software Development,Mapped - Exact title
+executive engineer,2,Engineering,Mapped - Exact title
+maintenance engineer-electrical,2,Engineering,Mapped - Exact title
+chartered accountant,2,Finance & Accounting,Mapped - Exact title
+it operations,2,IT & Infrastructure,Mapped - Exact title
+test analyst,2,Data & Analytics,Mapped - Exact title
+technical recruiter,2,Human Resources,Mapped - Exact title
+stock trader,2,Finance & Accounting,Mapped - Exact title
+tax consultant,2,Finance & Accounting,Mapped - Exact title
+programmer analyst,2,Software Development,Mapped - Exact title
+testing engineer,2,Engineering,Mapped - Exact title
+full stack developer,2,Software Development,Mapped - Exact title
+data entry,2,Data & Analytics,Mapped - Exact title
+engineer-power electronics,2,Engineering,Mapped - Exact title
+software engineer 1,1,Software Development,Mapped - Exact title
+sales manager,1,Sales & Marketing,Mapped - Exact title
+junior software engineer,1,Software Development,Mapped - Exact title
+school accountant,1,Finance & Accounting,Mapped - Exact title
+site civil engineer,1,Engineering,Mapped - Exact title
+mis,1,Data & Analytics,Mapped - Exact title
+application development analyst,1,Data & Analytics,Mapped - Exact title
+hr assistant ii,1,Human Resources,Mapped - Exact title
+ast.purchase manager,1,Supply Chain & Procurement,Mapped - Exact title
+process analyst,1,Data & Analytics,Mapped - Exact title
+application developer,1,Software Development,Mapped - Exact title
+litigation lawyer,1,Law & Compliance,Mapped - Exact title
+teaching assistant-biotechnology,1,Education,Mapped - Exact title
+associate scm,1,Supply Chain & Procurement,Mapped - Exact title
+maintenance engineer,1,Engineering,Mapped - Exact title
+field sales officer,1,Sales & Marketing,Mapped - Exact title
+front end java developer,1,Software Development,Mapped - Exact title
+material planner,1,Supply Chain & Procurement,Mapped - Exact title
+ios developer,1,Software Development,Mapped - Exact title
+telecaller,1,Sales & Marketing,Mapped - Exact title
+billing engineer,1,Finance & Accounting,Mapped - Exact title
+associate operations processor-1,1,Business Operations & Management,Mapped - Exact title
+techno commercial,1,Sales & Marketing,Mapped - Exact title
+project intern,1,Business Operations & Management,Mapped - Exact title
+self employed,1,Business Operations & Management,Mapped - Exact title
+mechine learning engineer,1,AI & Data Science,Mapped - Exact title
+advocate,1,Law & Compliance,Mapped - Exact title
+motor controller,1,Engineering,Mapped - Exact title
+buisness devlopment excutive,1,Sales & Marketing,Mapped - Exact title
+sr. political analyst,1,Research & Science,Mapped - Exact title
+dietician,1,Healthcare & Life Sciences,Mapped - Exact title
+loco pilot,1,Skilled Trades & Transportation,Mapped - Exact title
+computerized accounting,1,Finance & Accounting,Mapped - Exact title
+active trading service,1,Finance & Accounting,Mapped - Exact title
+process executive-data,1,Business Operations & Management,Mapped - Exact title
+product manager,1,Business Operations & Management,Mapped - Exact title
+risk analyst,1,Data & Analytics,Mapped - Exact title
+compliance engineer,1,Law & Compliance,Mapped - Exact title
+general masdor,1,Skilled Trades & Transportation,Mapped - Exact title
+data scientist-intern,1,AI & Data Science,Mapped - Exact title
+production specialist,1,Engineering,Mapped - Exact title
+trainee and associates,1,Business Operations & Management,Mapped - Exact title
+regional sales manager,1,Sales & Marketing,Mapped - Exact title
+programmer analyst trainee (pat),1,Software Development,Mapped - Exact title
+teaching job,1,Education,Mapped - Exact title
+medical and sales reprasentative,1,Sales & Marketing,Mapped - Exact title
+lawyer -ipr,1,Law & Compliance,Mapped - Exact title
+trainee consultant - quality,1,Business Operations & Management,Mapped - Exact title
+operation manager,1,Business Operations & Management,Mapped - Exact title
+transcriber/script editor,1,Media & Communication,Mapped - Exact title
+medical posting,1,Healthcare & Life Sciences,Mapped - Exact title
+finance consultant,1,Finance & Accounting,Mapped - Exact title
+hardware design engineer,1,Engineering,Mapped - Exact title
+social media executive,1,Sales & Marketing,Mapped - Exact title
+process exceutive,1,Business Operations & Management,Mapped - Exact title
+ups supervisor,1,Skilled Trades & Transportation,Mapped - Exact title
+jr. engineer,1,Engineering,Mapped - Exact title
+business operations,1,Business Operations & Management,Mapped - Exact title
+sales excellent,1,Sales & Marketing,Mapped - Exact title
+machine operator,1,Skilled Trades & Transportation,Mapped - Exact title
+relationship manager at icici,1,Sales & Marketing,Mapped - Exact title
+gis engineer,1,Engineering,Mapped - Exact title
+rpa developer,1,Software Development,Mapped - Exact title
+worked in research institute,1,Research & Science,Mapped - Exact title
+associate it consultant - erp,1,IT & Infrastructure,Mapped - Exact title
+project associate,1,Business Operations & Management,Mapped - Exact title
+chemical process engineer,1,Engineering,Mapped - Exact title
+data entry operator,1,Data & Analytics,Mapped - Exact title
+telemarketer,1,Sales & Marketing,Mapped - Exact title
+sub engineer,1,Engineering,Mapped - Exact title
+marketing guy (tma),1,Sales & Marketing,Mapped - Exact title
+gat- engine testing engineer,1,Engineering,Mapped - Exact title
+intern,1,Business Operations & Management,Mapped - Exact title
+miritary soldier,1,Skilled Trades & Transportation,Mapped - Exact title
+assistant engineer,1,Engineering,Mapped - Exact title
+process operations engineer,1,Engineering,Mapped - Exact title
+qualitative analyst,1,Data & Analytics,Mapped - Exact title
+software development engineer,1,Software Development,Mapped - Exact title
+data science and game design trainer,1,Education,Mapped - Exact title
+scientist in downstream protein purification,1,Healthcare & Life Sciences,Mapped - Exact title
+associate engineer - devops,1,Engineering,Mapped - Exact title
+gatemen,1,Skilled Trades & Transportation,Mapped - Exact title
+plm engineer,1,Engineering,Mapped - Exact title
+corporate and disputes lawyer,1,Law & Compliance,Mapped - Exact title
+data analysis,1,Data & Analytics,Mapped - Exact title
+specialist programmer,1,Software Development,Mapped - Exact title
+junior developer,1,Software Development,Mapped - Exact title
+technical writer,1,Media & Communication,Mapped - Exact title
+placement trainee,1,Business Operations & Management,Mapped - Exact title
+traning and development,1,Human Resources,Mapped - Exact title
+php developer,1,Software Development,Mapped - Exact title
+game programmer,1,Software Development,Mapped - Exact title
+qc engineer,1,Engineering,Mapped - Exact title
+fruit business,1,Sales & Marketing,Mapped - Exact title
+digital marketing executive,1,Sales & Marketing,Mapped - Exact title
+associative staff,1,Business Operations & Management,Mapped - Exact title
+real e-state agent,1,Sales & Marketing,Mapped - Exact title
+maths content developer,1,Education,Mapped - Exact title
+teaching experience 5 years,1,Education,Mapped - Exact title
+business consultant,1,Business Operations & Management,Mapped - Exact title
+deputy warden,1,Business Operations & Management,Mapped - Exact title
+sales force,1,Sales & Marketing,Mapped - Exact title
+buliding management system,1,Engineering,Mapped - Exact title
+associate it consultant,1,IT & Infrastructure,Mapped - Exact title
+litigation,1,Law & Compliance,Mapped - Exact title
+assistent manger,1,Human Resources,Mapped - Exact title
+lawyer-forensic investigations,1,Law & Compliance,Mapped - Exact title
+sr. territory sales manager,1,Sales & Marketing,Mapped - Exact title
+trainee developer,1,Software Development,Mapped - Exact title
+operation & maintenance engineer,1,Engineering,Mapped - Exact title
+apac engineer,1,Engineering,Mapped - Exact title
+purchase executive,1,Supply Chain & Procurement,Mapped - Exact title
+supply chain,1,Supply Chain & Procurement,Mapped - Exact title
+key account manager,1,Sales & Marketing,Mapped - Exact title
+graduate quality engineer,1,Law & Compliance,Mapped - Exact title
+test engineer,1,Engineering,Mapped - Exact title
+lab assistent,1,Healthcare & Life Sciences,Mapped - Exact title
+planning manager,1,Business Operations & Management,Mapped - Exact title
+software programmer,1,Software Development,Mapped - Exact title
+office assistant and acoounts,1,Finance & Accounting,Mapped - Exact title
+swimming coach,1,Education,Mapped - Exact title
+plm consultant,1,Engineering,Mapped - Exact title
+junior programmer,1,Software Development,Mapped - Exact title
+r&d engineer,1,Research & Science,Mapped - Exact title
+back-end developer,1,Software Development,Mapped - Exact title
+researcher,1,Research & Science,Mapped - Exact title
+software engineer trainee,1,Software Development,Mapped - Exact title
+network analyst,1,Data & Analytics,Mapped - Exact title
+plant instrumentation engineer,1,Engineering,Mapped - Exact title
+relationships manager,1,Sales & Marketing,Mapped - Exact title
+operations engineer,1,Engineering,Mapped - Exact title
+student onboarding team member,1,Business Operations & Management,Mapped - Exact title
+electrician,1,Skilled Trades & Transportation,Mapped - Exact title
+production manager,1,Business Operations & Management,Mapped - Exact title
+investment banking associate,1,Finance & Accounting,Mapped - Exact title
+field engineer,1,Engineering,Mapped - Exact title
+national head,1,Business Operations & Management,Mapped - Exact title
+finance manager,1,Finance & Accounting,Mapped - Exact title
+procurement engineer,1,Engineering,Mapped - Exact title
+human resources assistant,1,Human Resources,Mapped - Exact title
+management trainee,1,Business Operations & Management,Mapped - Exact title
+talent acquisition executive,1,Human Resources,Mapped - Exact title
+security officer,1,Law & Compliance,Mapped - Exact title
+associate data scientist,1,AI & Data Science,Mapped - Exact title
+software testing,1,Software Development,Mapped - Exact title
+pharma benefit analyst,1,Finance & Accounting,Mapped - Exact title
+psychologist,1,Healthcare & Life Sciences,Mapped - Exact title
+mine engineer,1,Engineering,Mapped - Exact title
+entry level software engineer,1,Software Development,Mapped - Exact title
+safety officer,1,Engineering,Mapped - Exact title
+associate engineer - controls & software,1,Engineering,Mapped - Exact title
+request proposal manager,1,Business Operations & Management,Mapped - Exact title
+legal associate,1,Law & Compliance,Mapped - Exact title
+electronics engineer- research analyst,1,Engineering,Mapped - Exact title
+research fellow,1,Research & Science,Mapped - Exact title
+receptionist in coaching center,1,Business Operations & Management,Mapped - Exact title
+team lead in mortgage banking;,1,Business Operations & Management,Mapped - Exact title
+store assistant,1,Business Operations & Management,Mapped - Exact title
+digital marketing reqruiter,1,Human Resources,Mapped - Exact title
+mis executive,1,Data & Analytics,Mapped - Exact title
+store manager,1,Business Operations & Management,Mapped - Exact title
+medical representative,1,Sales & Marketing,Mapped - Exact title
+hr admin,1,Human Resources,Mapped - Exact title
+project engineer,1,Engineering,Mapped - Exact title
+sale executive,1,Sales & Marketing,Mapped - Exact title
+sales service engineer-electrical,1,Engineering,Mapped - Exact title
+civil design engineer,1,Engineering,Mapped - Exact title
+entrepreneur,1,Business Operations & Management,Mapped - Exact title
+accountent,1,Finance & Accounting,Mapped - Exact title
+clinical research associate,1,Healthcare & Life Sciences,Mapped - Exact title
+back office executive,1,Business Operations & Management,Mapped - Exact title
+senior assistant delivery coordinator,1,Business Operations & Management,Mapped - Exact title
+graduatee engineer,1,Engineering,Mapped - Exact title
+software developer executive,1,Software Development,Mapped - Exact title
+python instructor,1,Education,Mapped - Exact title
+account assistant,1,Finance & Accounting,Mapped - Exact title
+production supervisor,1,Engineering,Mapped - Exact title
+production field,1,Engineering,Mapped - Exact title
+hardware pcb design engineer,1,Engineering,Mapped - Exact title
+"senior technical recruiter, recruitment specialist, talent acquisition specialist (it)",1,Human Resources,Mapped - Exact title
+articleship,1,Finance & Accounting,Mapped - Exact title
+"listing, marketting , stocking and selling",1,Sales & Marketing,Mapped - Exact title
+operations management,1,Business Operations & Management,Mapped - Exact title
+asst finance manager,1,Finance & Accounting,Mapped - Exact title
+doctor,1,Healthcare & Life Sciences,Mapped - Exact title
+automation in java lang,1,Software Development,Mapped - Exact title
+sr. executive in data management.,1,Data & Analytics,Mapped - Exact title
+dental surgeon,1,Healthcare & Life Sciences,Mapped - Exact title
+statistical programmer,1,AI & Data Science,Mapped - Exact title
+business development associate,1,Sales & Marketing,Mapped - Exact title
+senior analyst,1,Data & Analytics,Mapped - Exact title
+admin,1,Business Operations & Management,Mapped - Exact title
+video labeling(artificial intelligence) and medical coding,1,Media & Communication,Mapped - Exact title
+managing director,1,Business Operations & Management,Mapped - Exact title
+catalog associate,1,Supply Chain & Procurement,Mapped - Exact title
+business developer,1,Sales & Marketing,Mapped - Exact title
+java full stack developer,1,Software Development,Mapped - Exact title
+store keeper,1,Supply Chain & Procurement,Mapped - Exact title
+senior pmo - data analyst,1,Data & Analytics,Mapped - Exact title
+project coordinator,1,Business Operations & Management,Mapped - Exact title
+investment banking analyst,1,Finance & Accounting,Mapped - Exact title
+senior software engineer,2,Software Development,Mapped - Keyword rule
+hardware engineer,2,Engineering,Mapped - Keyword rule
+i m a marketing head,1,Sales & Marketing,Mapped - Keyword rule
+retail manager,1,Business Operations & Management,Mapped - Keyword rule
+technical associate,1,Business Operations & Management,Mapped - Keyword rule
+asst. manager,1,Business Operations & Management,Mapped - Keyword rule
+"telecaller,sale exicutive",1,Sales & Marketing,Mapped - Keyword rule
+python developer,1,Software Development,Mapped - Keyword rule
+bms executive,1,Business Operations & Management,Mapped - Keyword rule
+mechanical supervisor,1,Engineering,Mapped - Keyword rule
+web developer and digital marketer,1,Software Development,Mapped - Keyword rule
+associate consultant,10,Business & Consulting,Mapped - Manual review
+quality engineer,5,Engineering,Mapped - Manual review
+cyber security analyst,4,Cybersecurity,Mapped - Manual review
+journalist,3,Media & Communication,Mapped - Manual review
+service advisor,2,Customer Support,Mapped - Manual review
+sub-editor,2,Media & Communication,Mapped - Manual review
+ces-cae- fea analyst,2,Engineering,Mapped - Manual review
+operations specialist,2,Business Operations & Management,Mapped - Manual review
+dancing,2,Arts & Entertainment,Mapped - Manual review
+sub editor,2,Media & Communication,Mapped - Manual review
+associate system engineer,2,IT & Infrastructure,Mapped - Manual review
+vlsi developer,2,Engineering,Mapped - Manual review
+content creator,2,Media & Communication,Mapped - Manual review
+qa analyst,2,Data & Analytics,Mapped - Manual review
+system engineer,2,IT & Infrastructure,Mapped - Manual review
+salesforce admin,2,IT & Infrastructure,Mapped - Manual review
+scientist,2,Research & Science,Mapped - Manual review
+quality analyst,1,Engineering,Mapped - Manual review
+senior chemist,1,Healthcare & Life Sciences,Mapped - Manual review
+graphic designer,1,Design & Creative,Mapped - Manual review
+embedded system engineer,1,Engineering,Mapped - Manual review
+functional consultant,1,Business & Consulting,Mapped - Manual review
+dance teacher in dehli public school jankipuram lucknow,1,Education,Mapped - Manual review
+product specialist,1,Business & Consulting,Mapped - Manual review
+system administrator,1,IT & Infrastructure,Mapped - Manual review
+flipkart customer care executive,1,Customer Support,Mapped - Manual review
+team leader,1,Business Operations & Management,Mapped - Manual review
+aws developer,1,IT & Infrastructure,Mapped - Manual review
+junior interior designer,1,Design & Creative,Mapped - Manual review
+publishing executive,1,Media & Communication,Mapped - Manual review
+saleforce developer,1,Software Development,Mapped - Manual review
+clothes designer,1,Design & Creative,Mapped - Manual review
+cloud engineer,1,IT & Infrastructure,Mapped - Manual review
+mechanical product developer,1,Engineering,Mapped - Manual review
+database administrator,1,IT & Infrastructure,Mapped - Manual review
+supervisor,1,Business Operations & Management,Mapped - Manual review
+systems engineer,1,IT & Infrastructure,Mapped - Manual review
+senior editor,1,Media & Communication,Mapped - Manual review
+junior architect,1,Design & Creative,Mapped - Manual review
+graphics designer,1,Design & Creative,Mapped - Manual review
+quality assurances engineer,1,Engineering,Mapped - Manual review
+i was working as dean r n d,1,Research & Science,Mapped - Manual review
+dance teacher,1,Education,Mapped - Manual review
+information secuirty analyst,1,Cybersecurity,Mapped - Manual review
+manager,1,Business Operations & Management,Mapped - Manual review
+program engineering (it),1,IT & Infrastructure,Mapped - Manual review
+it support,1,IT & Infrastructure,Mapped - Manual review
+qa specialist,1,Engineering,Mapped - Manual review
+customer operation associate,1,Customer Support,Mapped - Manual review
+junior system engineer trainee,1,IT & Infrastructure,Mapped - Manual review
+erp implementation,1,IT & Infrastructure,Mapped - Manual review
+associate technology l2,1,IT & Infrastructure,Mapped - Manual review
+assistant system engineer,1,IT & Infrastructure,Mapped - Manual review
+ux designer,1,Design & Creative,Mapped - Manual review
+vfx artist,1,Design & Creative,Mapped - Manual review
+it engineer,1,IT & Infrastructure,Mapped - Manual review
+content writer and creative strategist,1,Media & Communication,Mapped - Manual review
+tech support,1,IT & Infrastructure,Mapped - Manual review
+vfx production assistant,1,Design & Creative,Mapped - Manual review
+sap consultant,1,IT & Infrastructure,Mapped - Manual review
+life insurance,1,Finance & Accounting,Mapped - Manual review
+vlsi digital design,1,Engineering,Mapped - Manual review
+personal advisory,1,Finance & Accounting,Mapped - Manual review
+biocurator,1,Healthcare & Life Sciences,Mapped - Manual review
+copywriter,1,Media & Communication,Mapped - Manual review
+fitness consultant expert,1,Healthcare & Life Sciences,Mapped - Manual review
+customer care,1,Customer Support,Mapped - Manual review
+cyber security engineer,1,Cybersecurity,Mapped - Manual review
+lab technician -food safety & quality,1,Healthcare & Life Sciences,Mapped - Manual review
+product development associate,1,Engineering,Mapped - Manual review
+network engineer,1,IT & Infrastructure,Mapped - Manual review
+linux administrator,1,IT & Infrastructure,Mapped - Manual review
+back end operations,1,Business Operations & Management,Mapped - Manual review
+vfx designer,1,Design & Creative,Mapped - Manual review
+desktop support engineer,1,IT & Infrastructure,Mapped - Manual review
+embedded developer,1,Software Development,Mapped - Manual review
+product engineer (ai/ml),1,AI & Data Science,Mapped - Manual review
+quality control engineer,1,Engineering,Mapped - Manual review
+young horticulture expert,1,Research & Science,Mapped - Manual review
+modeler,1,Design & Creative,Mapped - Manual review
+crime reporter,1,Media & Communication,Mapped - Manual review
+aws architect,1,IT & Infrastructure,Mapped - Manual review
+assistant system engineer (tcs),1,IT & Infrastructure,Mapped - Manual review
+lotus notes admin,1,IT & Infrastructure,Mapped - Manual review
+quality assurance,1,Engineering,Mapped - Manual review
+customer service,1,Customer Support,Mapped - Manual review
+chemist in pharmaceutical,1,Healthcare & Life Sciences,Mapped - Manual review
+junior sub editor,1,Media & Communication,Mapped - Manual review
+developer,6,,Needs Review - Ambiguous title
+analyst,4,,Needs Review - Ambiguous title
+engineer,4,,Needs Review - Ambiguous title
+associate trainee,2,,Needs Review - Ambiguous title
+senior associate,2,,Needs Review - Ambiguous title
+business,2,,Needs Review - Ambiguous title
+software,2,,Needs Review - Ambiguous title
+pc,1,,Needs Review - Ambiguous title
+mapping,1,,Needs Review - Ambiguous title
+ase,1,,Needs Review - Ambiguous title
+executive,1,,Needs Review - Ambiguous title
+tri,1,,Needs Review - Ambiguous title
+se,1,,Needs Review - Ambiguous title
+cs,1,,Needs Review - Ambiguous title
+operator,1,,Needs Review - Ambiguous title
+logical trainee associate,1,,Needs Review - Ambiguous title
+get,1,,Needs Review - Ambiguous title
+business trainee,1,,Needs Review - Ambiguous title
+fsc,1,,Needs Review - Ambiguous title
+pat,1,,Needs Review - Ambiguous title
+traniee,1,,Needs Review - Ambiguous title
+power,1,,Needs Review - Ambiguous title
+graduate trainee,1,,Needs Review - Ambiguous title
+trainee,1,,Needs Review - Ambiguous title
+associate professional,1,,Needs Review - Ambiguous title
+associate,1,,Needs Review - Ambiguous title
+cis,1,,Needs Review - Ambiguous title
+ba,1,,Needs Review - Ambiguous title
+det,1,,Needs Review - Ambiguous title

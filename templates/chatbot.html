@@ -1,0 +1,356 @@
+{% extends "master.html" %}
+{% block title %}AI Career Assessment | CareerMind AI{% endblock %}
+{% block nav_assess %}nav-active{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="wrap">
+    <div>
+      <div class="page-header-eyebrow"><i data-lucide="brain-circuit"></i> AI Assessment</div>
+      <h1>Find Roles That Fit Your Next Step</h1>
+      <p>Tell us about your education, interests, and experience. We compare your profile against the active career catalog.</p>
+    </div>
+  </div>
+</div>
+
+<div class="wrap assess-page">
+
+  <!-- ====== RESULTS ====== -->
+  {% if result %}
+    <div class="assess-panel" style="margin-bottom:24px;" id="assessment-results">
+      <div class="result-header">
+        <div>
+          <div class="page-header-eyebrow">
+            <i data-lucide="calendar"></i> {{ result.assessment.created_at|date:"M j, Y" }}
+          </div>
+          <h2 style="font-size:1.3rem; margin-bottom:6px;">CV-Based &amp; Goal-Based Career Matches</h2>
+          <p style="font-size:.88rem; color:var(--text-3); margin:0; max-width:520px;">Compare roles matching your <strong>current CV &amp; skills</strong> separately from roles aligned with your <strong>career goal</strong>, with skill gaps and a 3-tier roadmap.</p>
+        </div>
+        <div class="readiness-pill">
+          <div class="readiness-score-num">{{ result.assessment.readiness_score }}%</div>
+          <div class="readiness-label">Readiness Score</div>
+        </div>
+      </div>
+
+      {% if result.skills_chart %}
+        <div class="sg-chart-card">
+          <div class="sg-chart-head"><i data-lucide="bar-chart-3"></i> Skills-Wise Match &amp; Gap Visualization (Matplotlib)</div>
+          <img src="{{ result.skills_chart }}" alt="Skills-wise comparison chart" class="sg-chart-img">
+        </div>
+      {% endif %}
+
+      <div class="track-tabs" role="tablist">
+        <button type="button" class="track-tab active" onclick="switchTrack('cv', this)">
+          <i data-lucide="file-text"></i> CV &amp; Skills Based ({{ result.recommendations|length }})
+        </button>
+        <button type="button" class="track-tab" onclick="switchTrack('goal', this)">
+          <i data-lucide="target"></i> Goal &amp; Interests Based ({{ result.goal_recommendations|length }})
+        </button>
+      </div>
+
+      <div id="track-cv" class="track-pane">
+        {% for career in result.recommendations %}
+          {% include "partials/career_match_card.html" with career=career rank=forloop.counter enable_sim=False %}
+        {% empty %}
+          <div class="empty-box"><i data-lucide="database"></i><p>No CV-based matches found. Add skills or upload a resume.</p></div>
+        {% endfor %}
+      </div>
+
+      <div id="track-goal" class="track-pane" style="display:none;">
+        {% for career in result.goal_recommendations %}
+          {% include "partials/career_match_card.html" with career=career rank=forloop.counter enable_sim=False %}
+        {% empty %}
+          <div class="empty-box"><i data-lucide="target"></i><p>Enter a Career Goal or Interests to see goal-based predictions.</p></div>
+        {% endfor %}
+      </div>
+
+      {% if result.assessment.extracted_skills %}
+        <div style="margin-top:16px; padding:14px; background:var(--bg); border:1px solid var(--border); border-radius:var(--r-md); font-size:.85rem;">
+          <strong><i data-lucide="file-text" style="width:.9rem; height:.9rem;"></i> Resume skills detected:</strong>
+          <div class="skill-tags" style="margin-top:8px;">
+            {% for skill in result.assessment.extracted_skills %}
+              <span class="skill-tag skill-tag-have">{{ skill }}</span>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+
+      <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="btn btn-primary btn-sm" href="{% url 'assessment_pdf' result.assessment.slug %}" data-no-loader>
+          <i data-lucide="download"></i> Download PDF Report
+        </a>
+        <a class="btn btn-outline btn-sm" href="{% url 'assessment_detail' result.assessment.slug %}">
+          <i data-lucide="archive"></i> Open Full Saved Report &amp; Simulator
+        </a>
+      </div>
+    </div>
+  {% endif %}
+
+  <!-- ====== MAIN LAYOUT ====== -->
+  <div class="assess-layout">
+
+    <!-- Assessment Form -->
+    <div>
+      <div class="assess-panel">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:8px;">
+          <h2 style="margin-bottom:0;"><i data-lucide="clipboard-list"></i> Build Your Assessment</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            {% if fresh_mode %}
+              <a class="btn btn-outline btn-sm" href="{% url 'chatbot' %}">
+                <i data-lucide="user-check"></i> Load Profile Data
+              </a>
+            {% else %}
+              <a class="btn btn-outline btn-sm" href="{% url 'chatbot' %}?fresh=1">
+                <i data-lucide="rotate-ccw"></i> Start Fresh Assessment
+              </a>
+            {% endif %}
+          </div>
+        </div>
+        <p style="font-size:.88rem; color:var(--text-3); margin-bottom:20px;">
+          {% if fresh_mode %}
+            Fresh mode active — enter new details and upload a new resume to run another analysis.
+          {% else %}
+            Fields prefill from your profile. You can edit any field, upload a new resume, or click <strong>Start Fresh Assessment</strong> to test with blank inputs.
+          {% endif %}
+        </p>
+
+        <form method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+          {% if form.non_field_errors %}
+            <div class="flash flash-error" style="position:static; max-width:100%; margin-bottom:16px;">
+              <i data-lucide="x-circle"></i><span>{{ form.non_field_errors }}</span>
+            </div>
+          {% endif %}
+          <div class="form-grid-2">
+            {% for field in form %}
+              <div class="form-field {% if field.name == 'interests' or field.name == 'skills' or field.name == 'career_goal' or field.name == 'resume' %}form-grid-wide{% endif %}">
+                <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}<span class="form-help">{{ field.help_text }}</span>{% endif %}
+                {% if field.errors %}<div class="form-error"><i data-lucide="alert-circle"></i> {{ field.errors|join:", " }}</div>{% endif %}
+              </div>
+            {% endfor %}
+          </div>
+
+          {% if saved_resume_name %}
+            <label class="saved-resume-toggle">
+              <input type="checkbox" name="use_saved_resume" {% if not fresh_mode %}checked{% endif %}>
+              <span>Include saved resume (<strong>{{ saved_resume_name }}</strong>) if no new resume is uploaded</span>
+            </label>
+          {% endif %}
+
+          <button class="btn btn-primary" type="submit" name="assessment-submit" value="1">
+            <i data-lucide="cpu"></i> Analyze My Profile
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <aside>
+      <!-- AI Chat Assistant -->
+      <div class="chat-box">
+        <div class="chat-head">
+          <i data-lucide="message-square"></i> Career Assistant
+          <div class="chat-head-actions">
+            <form method="post" action="{% url 'clear_chat' %}">
+              {% csrf_token %}
+              <button class="btn btn-ghost btn-sm" type="submit" title="Clear chat">
+                <i data-lucide="trash-2"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="chat-messages-list" id="chatMessages">
+          {% for item in chat_messages %}
+            <div class="chat-msg {% if item.sender == 'you' %}chat-msg-you{% else %}chat-msg-ai{% endif %}">
+              <strong>{{ item.sender|title }}</strong>
+              <div>{{ item.text|linebreaksbr }}</div>
+            </div>
+          {% empty %}
+            <div class="chat-empty">
+              Ask me anything — e.g. "Which career role fits my skills best?" or "What skills should I learn next?"
+            </div>
+          {% endfor %}
+        </div>
+
+        <div class="chat-quick-chips">
+          <button type="button" class="chat-chip" onclick="sendQuickChat('Which career role fits my skills best?')">Best role?</button>
+          <button type="button" class="chat-chip" onclick="sendQuickChat('What skills should I learn next?')">Skill gaps?</button>
+          <button type="button" class="chat-chip" onclick="sendQuickChat('How can I improve my resume?')">Resume tips</button>
+          <button type="button" class="chat-chip" onclick="sendQuickChat('Give me interview preparation tips')">Interview prep</button>
+        </div>
+
+        <form method="post" class="chat-input-row" id="chatForm">
+          {% csrf_token %}
+          <input id="chatInput" name="message" maxlength="1000" placeholder="Ask a career question..." required autocomplete="off">
+          <button class="btn btn-primary btn-sm" name="chat-submit" value="1" type="submit">
+            <i data-lucide="send"></i>
+          </button>
+        </form>
+      </div>
+
+      <!-- Recent History -->
+      <div class="assess-panel">
+        <h2 style="font-size:.95rem;"><i data-lucide="history"></i> Recent Assessments</h2>
+        {% for item in history %}
+          <a class="assessment-row" href="{% url 'assessment_detail' item.slug %}">
+            <div class="arow-icon"><i data-lucide="file-text"></i></div>
+            <div class="arow-info">
+              <span class="arow-date">{{ item.created_at|date:"M j, Y" }}</span>
+              <span class="arow-score"><i data-lucide="activity"></i> <strong>{{ item.readiness_score }}%</strong></span>
+            </div>
+            <div class="arow-chevron"><i data-lucide="chevron-right"></i></div>
+          </a>
+        {% empty %}
+          <p style="font-size:.86rem; color:var(--text-muted); font-style:italic;">Your assessment history will appear here.</p>
+        {% endfor %}
+      </div>
+    </aside>
+  </div>
+</div>
+
+<style>
+.assess-panel input[type="text"],
+.assess-panel input[type="email"],
+.assess-panel input[type="number"],
+.assess-panel textarea,
+.assess-panel select {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--bg-white);
+  color: var(--text);
+  font-size: .95rem;
+  font-family: var(--font);
+  transition: border-color .2s, box-shadow .2s;
+}
+.assess-panel input:focus,
+.assess-panel textarea:focus,
+.assess-panel select:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(59,91,219,.1);
+}
+.assess-panel input[type="file"] { padding: 8px 12px; cursor: pointer; }
+.assess-panel textarea { min-height: 80px; resize: vertical; }
+.saved-resume-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .84rem;
+  color: var(--text-2);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  cursor: pointer;
+}
+.saved-resume-toggle input { width: auto; accent-color: var(--brand); }
+.chat-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 14px 4px;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+.chat-chip {
+  font-size: .74rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-white);
+  color: var(--text-2);
+  cursor: pointer;
+  font-family: var(--font);
+  transition: border-color .15s, color .15s;
+}
+.chat-chip:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+</style>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  lucide.createIcons();
+  const cm = document.getElementById('chatMessages');
+  if (cm) cm.scrollTop = cm.scrollHeight;
+
+  function escapeHtml(str) {
+    return str.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  }
+
+  function formatChatText(str) {
+    let s = escapeHtml(str);
+    s = s.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/^[\*\-]\s+(.*)$/gm, '<div style="margin-left:10px; margin-top:2px;">• $1</div>');
+    s = s.replace(/\n/g, '<br>');
+    return s;
+  }
+
+  function appendChatMsg(sender, text) {
+    if (!cm) return;
+    const empty = cm.querySelector('.chat-empty');
+    if (empty) empty.remove();
+    const div = document.createElement('div');
+    div.className = 'chat-msg ' + (sender === 'you' ? 'chat-msg-you' : 'chat-msg-ai');
+    div.innerHTML = '<strong>' + (sender === 'you' ? 'You' : 'Career Assistant (Gemini AI)') + '</strong><div>' + formatChatText(text) + '</div>';
+    cm.appendChild(div);
+    cm.scrollTop = cm.scrollHeight;
+    return div;
+  }
+
+  async function sendLiveChat(text) {
+    const input = document.getElementById('chatInput');
+    const form = document.getElementById('chatForm');
+    if (!text.trim() || !form) return;
+    const csrf = form.querySelector('[name=csrfmiddlewaretoken]').value;
+    appendChatMsg('you', text);
+    if (input) input.value = '';
+    const typing = appendChatMsg('assistant', 'Thinking...');
+    try {
+      const body = new URLSearchParams({ message: text });
+      const res = await fetch('{% url "chat_api" %}', {
+        method: 'POST',
+        headers: { 'X-CSRFToken': csrf, 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body.toString(),
+      });
+      const data = await res.json();
+      if (typing) typing.remove();
+      appendChatMsg('assistant', data.reply || data.error || 'Could not get a response.');
+    } catch (_) {
+      if (typing) typing.remove();
+      appendChatMsg('assistant', 'Network error — please try again.');
+    }
+  }
+
+  const chatForm = document.getElementById('chatForm');
+  if (chatForm) {
+    chatForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const input = document.getElementById('chatInput');
+      if (input && input.value.trim()) sendLiveChat(input.value.trim());
+    });
+  }
+
+  function sendQuickChat(text) {
+    sendLiveChat(text);
+  }
+
+  function switchTrack(which, btn) {
+    document.querySelectorAll('.track-tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.track-pane').forEach(p => p.style.display = 'none');
+    btn.classList.add('active');
+    const pane = document.getElementById('track-' + which);
+    if (pane) pane.style.display = 'block';
+  }
+</script>
+{% endblock %}
